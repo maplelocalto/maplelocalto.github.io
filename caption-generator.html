@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雙語 Caption 生成器 | Bilingual Caption Generator — Maple Local TO</title>
+<meta name="description" content="免費雙語 Caption 生成器：為餐廳、咖啡店、麵包店、髮型屋、美甲、寵物美容、補習同零售小店，即時生成繁體中文 + English 社交媒體文案。Free bilingual caption generator for small businesses — instant Traditional Chinese + English social media captions.">
+<meta name="theme-color" content="#C0392B">
+<style>
+:root{
+--cream:#FFF8EC;
+--cream-dark:#F7EBD3;
+--red:#C0392B;
+--red-dark:#96281B;
+--ink:#2B2118;
+--muted:#7A6A58;
+--card:#FFFFFF;
+--border:#EADFC8;
+--radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;
+background:var(--cream);
+color:var(--ink);
+line-height:1.55;
+padding:0 16px 40px;
+}
+.wrap{max-width:720px;margin:0 auto}
+
+header{text-align:center;padding:32px 8px 8px}
+.leaf{font-size:44px;line-height:1}
+h1{font-size:28px;line-height:1.25;margin:10px 0 4px;color:var(--red-dark)}
+h1.en{display:block;font-size:18px;font-weight:600;color:var(--ink);margin-top:2px}
+.tagline{color:var(--muted);font-size:15px;margin-top:8px}
+.badge{
+display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;
+background:var(--cream-dark);color:var(--red-dark);font-size:13px;font-weight:600;
+}
+
+.card{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:20px 18px;margin-top:20px;
+box-shadow:0 2px 10px rgba(150,90,40,.07);
+}
+fieldset{border:none;margin-bottom:20px}
+fieldset:last-of-type{margin-bottom:4px}
+legend{font-weight:700;font-size:16px;margin-bottom:10px}
+legend.en{color:var(--muted);font-weight:600;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+appearance:none;border:1.5px solid var(--border);background:var(--cream);
+color:var(--ink);border-radius:999px;padding:9px 15px;font-size:15px;
+font-family:inherit;cursor:pointer;min-height:44px;
+transition:background.15s,border-color.15s,color.15s;
+}
+.chip small{color:var(--muted);font-size:12.5px;margin-left:2px}
+.chip:hover{border-color:var(--red)}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.chip[aria-pressed="true"] small{color:#FADBD8}
+.chip:focus-visible,.btn:focus-visible,.copy-btn:focus-visible,input:focus-visible{
+outline:3px solid rgba(192,57,43,.45);outline-offset:2px;
+}
+
+.inputs{display:grid;gap:14px;margin-bottom:20px}
+label.field{display:block;font-weight:700;font-size:15px}
+label.field.en{color:var(--muted);font-weight:600;font-size:13.5px}
+label.field.opt{color:var(--muted);font-weight:500;font-size:13px}
+input[type="text"]{
+width:100%;margin-top:6px;padding:12px 14px;font-size:16px;font-family:inherit;
+border:1.5px solid var(--border);border-radius:12px;background:var(--cream);color:var(--ink);
+min-height:48px;
+}
+input[type="text"]::placeholder{color:#B4A48C}
+
+.btn{
+appearance:none;border:none;cursor:pointer;font-family:inherit;
+width:100%;min-height:54px;border-radius:14px;
+background:var(--red);color:#fff;font-size:18px;font-weight:800;
+padding:14px 18px;transition:background.15s,transform.05s;
+}
+.btn:hover{background:var(--red-dark)}
+.btn:active{transform:scale(.99)}
+.btn.en{font-weight:600;font-size:15px;opacity:.92}
+.btn.secondary{
+background:var(--cream);color:var(--red-dark);
+border:1.5px solid var(--red);margin-top:20px;
+}
+.btn.secondary:hover{background:var(--cream-dark)}
+
+#results{margin-top:24px}
+#results h2{font-size:19px;color:var(--red-dark)}
+#results h2.en{color:var(--muted);font-size:15px;font-weight:600}
+.hint{color:var(--muted);font-size:13.5px;margin:4px 0 14px}
+.caption{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(150,90,40,.07);
+}
+.caption.num{
+display:inline-block;background:var(--cream-dark);color:var(--red-dark);
+font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:10px;
+}
+.caption p{white-space:pre-wrap;word-break:break-word;font-size:16px}
+.caption.tags{color:var(--red);font-size:14.5px;margin-top:10px;word-break:break-word}
+.caption.meta-row{
+display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
+}
+.char-count{color:var(--muted);font-size:12.5px}
+.copy-btn{
+appearance:none;cursor:pointer;font-family:inherit;min-height:44px;
+border:1.5px solid var(--red);background:#fff;color:var(--red-dark);
+border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;
+transition:background.15s,color.15s;white-space:nowrap;
+}
+.copy-btn:hover{background:var(--red);color:#fff}
+.copy-btn.copied{background:var(--red);color:#fff}
+
+footer{
+text-align:center;margin-top:36px;padding-top:24px;
+border-top:1px solid var(--border);color:var(--muted);font-size:14.5px;
+}
+footer.cta{font-size:16.5px;color:var(--ink);margin-bottom:6px}
+footer a{color:var(--red);font-weight:800;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer.brand{margin-top:14px;font-weight:700;color:var(--red-dark)}
+footer.fine{font-size:12.5px;margin-top:4px}
+
+@media (min-width:640px){
+body{padding:0 24px 56px}
+h1{font-size:34px}
+h1.en{font-size:21px}
+.card{padding:26px 28px}
+.inputs{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<div class="leaf" aria-hidden="true">🍁</div>
+<h1>雙語 Caption 生成器<span class="en">Bilingual Caption Generator</span></h1>
+<p class="tagline">為小店而設嘅免費工具 — 一撳即有繁體中文 + English 社交媒體文案。<br>
+A free tool for small businesses — instant Traditional Chinese + English social captions.</p>
+<span class="badge">60 個模板 · 60 templates · 免費 Free</span>
+</header>
+
+<main>
+<section class="card" aria-label="Caption 設定 Caption settings">
+
+<fieldset>
+<legend>1. 行業 <span class="en">Industry</span></legend>
+<div class="chips" data-group="industry">
+<button type="button" class="chip" data-value="restaurant" aria-pressed="true">餐廳 <small>Restaurant</small></button>
+<button type="button" class="chip" data-value="cafe" aria-pressed="false">咖啡店 <small>Café</small></button>
+<button type="button" class="chip" data-value="bakery" aria-pressed="false">麵包店 <small>Bakery</small></button>
+<button type="button" class="chip" data-value="salon" aria-pressed="false">髮型屋 <small>Salon</small></button>
+<button type="button" class="chip" data-value="nail" aria-pressed="false">美甲 <small>Nail</small></button>
+<button type="button" class="chip" data-value="pet" aria-pressed="false">寵物美容 <small>Pet Grooming</small></button>
+<button type="button" class="chip" data-value="tutoring" aria-pressed="false">補習 <small>Tutoring</small></button>
+<button type="button" class="chip" data-value="retail" aria-pressed="false">零售 <small>Retail</small></button>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. 場合 <span class="en">Occasion</span></legend>
+<div class="chips" data-group="occasion">
+<button type="button" class="chip" data-value="new" aria-pressed="true">新品 <small>New Item</small></button>
+<button type="button" class="chip" data-value="promo" aria-pressed="false">優惠 <small>Promo</small></button>
+<button type="button" class="chip" data-value="holiday" aria-pressed="false">節日 <small>Holiday</small></button>
+<button type="button" class="chip" data-value="thanks" aria-pressed="false">多謝客人 <small>Thank-You</small></button>
+<button type="button" class="chip" data-value="weekend" aria-pressed="false">週末 <small>Weekend</small></button>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. 語氣 <span class="en">Tone</span></legend>
+<div class="chips" data-group="tone">
+<button type="button" class="chip" data-value="friendly" aria-pressed="true">親切 <small>Friendly</small></button>
+<button type="button" class="chip" data-value="professional" aria-pressed="false">專業 <small>Professional</small></button>
+<button type="button" class="chip" data-value="playful" aria-pressed="false">活潑 <small>Playful</small></button>
+</div>
+</fieldset>
+
+<div class="inputs">
+<label class="field" for="item-input">產品／服務名稱 <span class="en">Item / product name</span> <span class="opt">（可選 optional）</span>
+<input type="text" id="item-input" maxlength="60" placeholder="例：芒果糯米糍 / Mango Mochi" autocomplete="off">
+</label>
+<label class="field" for="shop-input">店名 <span class="en">Shop name</span> <span class="opt">（可選 optional）</span>
+<input type="text" id="shop-input" maxlength="60" placeholder="例：楓葉小館 / Maple Bistro" autocomplete="off">
+</label>
+</div>
+
+<button type="button" class="btn" id="generate-btn">✨ 生成 Caption <span class="en">Generate Captions</span></button>
+</section>
+
+<section id="results" aria-live="polite">
+<h2>你嘅 Caption <span class="en">Your captions</span></h2>
+<p class="hint">揀啱心水就撳「複製」，貼去 Instagram / Facebook 就得。Tap Copy on your favourite and paste it into Instagram / Facebook.</p>
+<div id="caption-list"></div>
+<button type="button" class="btn secondary" id="regen-btn">🔄 換一批 <span class="en">Regenerate</span></button>
+</section>
+</main>
+
+<footer>
+<p class="cta">想要更多模板？<a href="https://mapleleaf70.gumroad.com" target="_blank" rel="noopener">Full template packs on Gumroad</a></p>
+<p>餐廳、髮型屋、節日、香港小店英文、移加港人求職等雙語模板包，持續更新中。<br>
+Bilingual template packs for restaurants, salons, holidays and more.</p>
+<p class="brand">🍁 Maple Local TO</p>
+<p class="fine">多倫多 · 香港雙語內容團隊 | Bilingual content for small businesses in Toronto &amp; Hong Kong<br>
+本工具完全喺你部裝置運行，唔會收集任何資料。This tool runs entirely on your device — no tracking, no data collected.</p>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Industry data: default item names + hashtags ---------- */
+var INDUSTRIES = {
+restaurant: { itemZh: "招牌菜式", itemEn: "our signature dish", tags: ["#TorontoEats", "#Foodie", "#餐廳推介", "#美食"]},
+cafe: { itemZh: "招牌飲品", itemEn: "our signature drink", tags: ["#TorontoCafe", "#CoffeeLovers", "#咖啡日常", "#CafeHopping"]},
+bakery: { itemZh: "新鮮麵包", itemEn: "our fresh-baked goods", tags: ["#TorontoBakery", "#FreshBaked", "#麵包控", "#烘焙"]},
+salon: { itemZh: "髮型設計服務", itemEn: "our hairstyling service", tags: ["#TorontoSalon", "#HairGoals", "#髮型設計", "#髮型屋"]},
+nail: { itemZh: "美甲設計", itemEn: "our nail design", tags: ["#TorontoNails", "#NailArt", "#美甲設計", "#美甲"]},
+pet: { itemZh: "寵物美容服務", itemEn: "our pet grooming service", tags: ["#PetGrooming", "#TorontoPets", "#寵物美容", "#毛孩"]},
+tutoring: { itemZh: "補習課程", itemEn: "our tutoring program", tags: ["#Tutoring", "#TorontoTutor", "#補習", "#學習"]},
+retail: { itemZh: "精選貨品", itemEn: "our curated picks", tags: ["#TorontoShopping", "#ShopLocal", "#零售小店", "#好物推介"]}
+};
+
+var OCCASION_TAGS = {
+"new": ["#NewArrival", "#新品推出"],
+promo: ["#LimitedOffer", "#限時優惠"],
+holiday: ["#HappyHolidays", "#節日快樂"],
+thanks: ["#ThankYou", "#多謝支持"],
+weekend: ["#WeekendVibes", "#週末好去處"]
+};
+
+/* ---------- Template bank: 12 per occasion (4 per tone) = 60 total ----------
+Placeholders: {itemZh} {itemEn} {shopZh} {shopEn} */
+var TEMPLATES = {
+"new": [
+{ tone: "friendly", zh: "新登場！{shopZh}推出{itemZh}，用心製作，希望你會鍾意。快啲嚟試吓，話我哋知你嘅感受！", en: "New arrival! {shopEn} is introducing {itemEn}, made with care and ready for you to try. Come by and tell us what you think!"},
+{ tone: "friendly", zh: "等咗好耐，終於面世啦！{itemZh}今日正式加入{shopZh}嘅陣容，期待同大家見面。", en: "The wait is over — {itemEn} officially joins the lineup at {shopEn} today. We can't wait for you to meet it!"},
+{ tone: "friendly", zh: "有新嘢試！我哋為{itemZh}花咗唔少心思，希望帶俾你一點新鮮感。歡迎到店體驗。", en: "Something new to try! We put a lot of thought into {itemEn} and hope it brings you a little surprise. Visit us to experience it."},
+{ tone: "friendly", zh: "隆重介紹：{itemZh}！而家喺{shopZh}就有得試，唔好錯過呀。", en: "Introducing {itemEn}! Now available at {shopEn} — don't miss your chance to be among the first to try it."},
+{ tone: "professional", zh: "{shopZh}現推出{itemZh}，歡迎蒞臨體驗，詳情請向店員查詢。", en: "[New Release] {shopEn} is pleased to introduce {itemEn}. Visit us in store for details."},
+{ tone: "professional", zh: "我們很高興宣布，{itemZh}現已於{shopZh}正式推出。感謝各位一直以來的支持，期待為您服務。", en: "We are pleased to announce that {itemEn} is now officially available at {shopEn}. Thank you for your continued support."},
+{ tone: "professional", zh: "新品上市：{itemZh}。{shopZh}堅持用心出品，為顧客帶來更優質的選擇。", en: "Now launching: {itemEn}. At {shopEn}, we remain committed to quality and to giving our customers better choices."},
+{ tone: "professional", zh: "即日起，{itemZh}於{shopZh}供應。數量／名額有限，售完即止，敬請留意。", en: "Starting today, {itemEn} is available at {shopEn}. Quantities and spots are limited, while supplies last."},
+{ tone: "playful", zh: "登登登登！🎉 {itemZh}閃亮登場，{shopZh}全體同事都等唔切想同你分享啦！", en: "Ta-da! 🎉 {itemEn} has arrived, and the whole team at {shopEn} can't wait to share it with you!"},
+{ tone: "playful", zh: "新朋友報到！👋 {itemZh}加入咗{shopZh}大家庭，你估下佢有咩咁特別？", en: "A new friend has joined the family! 👋 {itemEn} is now at {shopEn} — can you guess what makes it special?"},
+{ tone: "playful", zh: "警告：{itemZh}可能會令你一試愛上 😍 而家就嚟{shopZh}親身驗證吓！", en: "Warning: {itemEn} may be love at first try 😍 Come to {shopEn} and see for yourself!"},
+{ tone: "playful", zh: "有新嘢！有新嘢！📣 {itemZh}今日喺{shopZh}上架，快手啲，慢咗就冇啦！", en: "New drop alert! 📣 {itemEn} lands at {shopEn} today — hurry before it's gone!"}
+],
+promo: [
+{ tone: "friendly", zh: "好消息！{itemZh}而家有優惠，嚟{shopZh}就享受到。把握機會，唔好錯過呀！", en: "Good news! {itemEn} is on special now at {shopEn}. Don't miss this chance!"},
+{ tone: "friendly", zh: "多謝大家支持，{shopZh}送上小小心意：{itemZh}限時優惠進行中，歡迎到店查詢。", en: "Thank you for your support! As a little treat, {itemEn} is on a limited-time offer at {shopEn}. Ask us in store for details."},
+{ tone: "friendly", zh: "慳得一蚊得一蚊！{itemZh}優惠唔等人，快啲約埋朋友一齊嚟{shopZh}啦。", en: "Every dollar counts! This offer on {itemEn} won't wait — bring a friend and visit {shopEn} soon."},
+{ tone: "friendly", zh: "限時優惠嚟啦！揀{itemZh}就啱晒，詳情歡迎 DM 或者到{shopZh}問我哋。", en: "Limited-time offer is here! {itemEn} is the pick — DM us or visit {shopEn} for details."},
+{ tone: "professional", zh: "即日起，{itemZh}於{shopZh}推出優惠。優惠期有限，詳情請向店員查詢。", en: "[Limited-Time Offer] Starting today, enjoy a special offer on {itemEn} at {shopEn}. For a limited time only; please ask our staff for details."},
+{ tone: "professional", zh: "{shopZh}現正進行推廣活動，{itemZh}以優惠價供應。數量有限，售完即止。", en: "{shopEn} is now running a promotion on {itemEn} at a special price. While quantities last."},
+{ tone: "professional", zh: "為答謝顧客支持，{shopZh}特別推出{itemZh}優惠。歡迎蒞臨選購，條款及細則適用。", en: "To thank our customers, {shopEn} is offering a special promotion on {itemEn}. Terms and conditions apply."},
+{ tone: "professional", zh: "推廣期內，選購／預約{itemZh}可享特別優惠。詳情請參閱店內公布或聯絡{shopZh}。", en: "During the promotion period, enjoy a special offer when you purchase or book {itemEn}. Please see in-store notices or contact {shopEn} for details."},
+{ tone: "playful", zh: "錢包表示好開心！💸 {itemZh}而家有優惠，唔嚟{shopZh}就走寶啦！", en: "Your wallet will thank you! 💸 {itemEn} is on sale now — don't miss out at {shopEn}!"},
+{ tone: "playful", zh: "優惠警報！🚨 {itemZh}限時特價中，手快有手慢冇，快啲衝嚟{shopZh}！", en: "Deal alert! 🚨 {itemEn} is on a limited-time special. Fast hands win — see you at {shopEn}!"},
+{ tone: "playful", zh: "唔買就笨啦！😆 {itemZh}優惠進行中，約埋班 friend 一齊嚟{shopZh}享受啦！", en: "Too good to skip! 😆 The {itemEn} deal is on — grab your friends and head to {shopEn}!"},
+{ tone: "playful", zh: "今日份嘅快樂：{itemZh}有優惠！🎈 嚟{shopZh}把握機會啦。", en: "Today's little happiness: {itemEn} is on special! 🎈 Come grab the deal at {shopEn}."}
+],
+holiday: [
+{ tone: "friendly", zh: "節日快樂！🎊 {shopZh}祝大家身體健康、心想事成。{itemZh}陪你一齊慶祝！", en: "Happy holidays! 🎊 {shopEn} wishes you health and happiness. Celebrate with {itemEn}!"},
+{ tone: "friendly", zh: "佳節將至，{shopZh}同大家一齊感受節日氣氛。歡迎嚟試吓我哋嘅{itemZh}！", en: "The festive season is here, and {shopEn} is celebrating with you. Come try our {itemEn}!"},
+{ tone: "friendly", zh: "多謝你陪我哋走過又一年。節日期間，{shopZh}為你準備咗{itemZh}，希望你鍾意。", en: "Thank you for being with us through another year. This holiday season, {shopEn} has prepared {itemEn} for you."},
+{ tone: "friendly", zh: "節日就係要同摯愛分享！帶埋{itemZh}返屋企，同家人朋友一齊開心吓啦。", en: "Holidays are for sharing with loved ones! Take {itemEn} home and enjoy it with family and friends."},
+{ tone: "professional", zh: "{shopZh}謹祝各位節日愉快、平安健康。節日期間{itemZh}照常供應，歡迎蒞臨。", en: "[Season's Greetings] {shopEn} wishes you a joyful and healthy holiday season. {itemEn} remains available throughout the holidays."},
+{ tone: "professional", zh: "佳節來臨，{shopZh}感謝各位顧客一直以來的支持。我們特別準備了{itemZh}，與您共慶佳節。", en: "As the holiday approaches, {shopEn} thanks you for your continued support. We have prepared {itemEn} to celebrate with you."},
+{ tone: "professional", zh: "節日期間營業時間或有調整，敬請留意{shopZh}最新公布。{itemZh}供應中，祝各位節日快樂！", en: "Please note our holiday hours may vary — check {shopEn} for the latest updates. {itemEn} is available, and we wish you a happy holiday!"},
+{ tone: "professional", zh: "{shopZh}現推出節日限定{itemZh}，數量有限。歡迎提前預訂，與親友分享節日喜悅。", en: "{shopEn} presents our limited holiday edition: {itemEn}. Quantities are limited — pre-order to share the festive joy."},
+{ tone: "playful", zh: "節日模式開啟！🎄🎉 {itemZh}已經準備好同你一齊狂歡，嚟{shopZh}啦！", en: "Holiday mode: ON! 🎄🎉 {itemEn} is ready to party with you at {shopEn}!"},
+{ tone: "playful", zh: "食好啲、玩開心啲！節日限定{itemZh}登場，唔好俾佢寂寞，快啲嚟{shopZh}帶佢走！", en: "Eat well, celebrate more! Our holiday special {itemEn} is here at {shopEn} — come take it home!"},
+{ tone: "playful", zh: "叮叮噹！🔔 節日快樂！{shopZh}送上{itemZh}，祝你開心到飛起！", en: "Jingle bells! 🔔 Happy holidays! {shopEn} brings you {itemEn} — wishing you endless cheer!"},
+{ tone: "playful", zh: "節日卡路里唔計數㗎！😋 嚟{shopZh}試吓{itemZh}，開心最緊要！", en: "Holiday calories don't count! 😋 Come try {itemEn} at {shopEn} — happiness comes first!"}
+],
+thanks: [
+{ tone: "friendly", zh: "多謝每一位支持{shopZh}嘅客人！因為有你哋，我哋先可以一直進步。❤️", en: "Thank you to every customer who supports {shopEn}! Because of you, we keep getting better. ❤️"},
+{ tone: "friendly", zh: "衷心感謝！你哋嘅每一次光顧、每一個好評，都係{shopZh}繼續努力嘅動力。", en: "Heartfelt thanks! Every visit and every kind review motivates the team at {shopEn} to keep going."},
+{ tone: "friendly", zh: "有你哋真好！多謝大家鍾意我哋嘅{itemZh}，我哋會繼續用心做好每一個細節。", en: "We're so lucky to have you! Thank you for loving our {itemEn} — we'll keep putting care into every detail."},
+{ tone: "friendly", zh: "感恩有你！{shopZh}會繼續努力，唔辜負大家嘅信任同支持。", en: "Grateful for you! {shopEn} will keep working hard to live up to your trust and support."},
+{ tone: "professional", zh: "{shopZh}感謝各位顧客一直以來的支持與信任，我們將繼續提升服務質素。", en: "[Thank You] {shopEn} sincerely thanks our customers for your continued support and trust. We will keep raising our standards."},
+{ tone: "professional", zh: "承蒙各位厚愛，{itemZh}深受顧客歡迎。{shopZh}謹此致謝，並承諾維持一貫品質。", en: "Thanks to your generous support, {itemEn} has been warmly received. {shopEn} is grateful and committed to consistent quality."},
+{ tone: "professional", zh: "感謝每一位選擇{shopZh}的顧客。您的意見是我們進步的動力，歡迎隨時與我們分享。", en: "Thank you to everyone who chooses {shopEn}. Your feedback drives our improvement — please share it with us anytime."},
+{ tone: "professional", zh: "{shopZh}全體員工衷心感謝各位的支持，期待繼續為您提供優質產品與服務。", en: "The entire team at {shopEn} thanks you for your support. We look forward to continuing to serve you with quality products and service."},
+{ tone: "playful", zh: "你哋係最好嘅！🥹 多謝大家咁撐{shopZh}，我哋感動到喊啦！", en: "You're the best! 🥹 Thank you for supporting {shopEn} — we're truly touched!"},
+{ tone: "playful", zh: "頒個獎俾你哋先！🏆 最佳客人獎非你哋莫屬，多謝支持{shopZh}！", en: "An award for you! 🏆 Best Customers Ever — thank you for supporting {shopEn}!"},
+{ tone: "playful", zh: "多謝多謝再多謝！🙏 你哋鍾意{itemZh}，就係我哋最大嘅滿足感！", en: "Thank you, thank you, thank you! 🙏 Your love for {itemEn} is our greatest reward!"},
+{ tone: "playful", zh: "有你哋，{shopZh}先至咁熱鬧！🎈 繼續多多指教啦，各位！", en: "You make {shopEn} come alive! 🎈 Thanks for everything — here's to many more visits!"}
+],
+weekend: [
+{ tone: "friendly", zh: "週末到啦！放慢腳步，嚟{shopZh}試吓{itemZh}，好好享受屬於自己嘅時間。", en: "The weekend is here! Slow down, visit {shopEn}, and enjoy {itemEn} at your own pace."},
+{ tone: "friendly", zh: "星期六日有咩做？不如嚟{shopZh}坐吓，{itemZh}等緊你呀！", en: "Weekend plans? Come hang out at {shopEn} — {itemEn} is waiting for you!"},
+{ tone: "friendly", zh: "週末就係要對自己好啲！{itemZh}已經準備好，嚟{shopZh}放鬆吓啦。", en: "Weekends are for treating yourself! {itemEn} is ready — come unwind at {shopEn}."},
+{ tone: "friendly", zh: "約埋家人朋友，週末一齊嚟{shopZh}！{itemZh}同大家一齊過個開心假期。", en: "Bring family and friends to {shopEn} this weekend! Enjoy {itemEn} and a happy break together."},
+{ tone: "professional", zh: "本週末，{shopZh}誠意推介{itemZh}。歡迎蒞臨，享受悠閒時光。", en: "[Weekend Feature] This weekend, {shopEn} proudly features {itemEn}. Visit us and enjoy a relaxing break."},
+{ tone: "professional", zh: "週末營業時間照常，{shopZh}歡迎各位光臨。{itemZh}供應中，敬請留意。", en: "{shopEn} is open as usual this weekend. {itemEn} is available — we look forward to seeing you."},
+{ tone: "professional", zh: "把握週末時光，蒞臨{shopZh}體驗{itemZh}。建議提前預約／查詢，以免向隅。", en: "Make the most of your weekend with {itemEn} at {shopEn}. We recommend booking or enquiring ahead."},
+{ tone: "professional", zh: "{shopZh}祝各位週末愉快。我們已準備好{itemZh}，期待您的光臨。", en: "{shopEn} wishes you a pleasant weekend. {itemEn} is ready, and we look forward to welcoming you."},
+{ tone: "playful", zh: "週末快樂！🎉 瞓到自然醒，再嚟{shopZh}嘆吓{itemZh}，完美！", en: "Happy weekend! 🎉 Sleep in, then come enjoy {itemEn} at {shopEn}. Perfect!"},
+{ tone: "playful", zh: "星期五嘅我：等放工。星期六嘅我：去{shopZh}試{itemZh}！😎", en: "Friday me: waiting to clock out. Saturday me: heading to {shopEn} for {itemEn}! 😎"},
+{ tone: "playful", zh: "週末唔出門點得！約埋 friend 嚟{shopZh}，{itemZh}已經向你招手啦 👋", en: "Weekends are for going out! Grab a friend and come to {shopEn} — {itemEn} is waving at you 👋"},
+{ tone: "playful", zh: "放假啦放假啦！🥳 用{itemZh}開啟你嘅週末模式，{shopZh}見！", en: "It's the weekend! 🥳 Kick it off with {itemEn} — see you at {shopEn}!"}
+]
+};
+
+/* ---------- State ---------- */
+var state = { industry: "restaurant", occasion: "new", tone: "friendly"};
+var lastKey = "";
+var currentPicked = [];
+
+/* ---------- Chip pickers ---------- */
+document.querySelectorAll(".chips").forEach(function (group) {
+var name = group.getAttribute("data-group");
+group.querySelectorAll(".chip").forEach(function (chip) {
+chip.addEventListener("click", function () {
+group.querySelectorAll(".chip").forEach(function (c) {
+c.setAttribute("aria-pressed", "false");
+});
+chip.setAttribute("aria-pressed", "true");
+state[name] = chip.getAttribute("data-value");
+generate();
+});
+});
+});
+
+/* ---------- Helpers ---------- */
+function shuffle(arr) {
+var a = arr.slice();
+for (var i = a.length - 1; i > 0; i--) {
+var j = Math.floor(Math.random() * (i + 1));
+var t = a[i]; a[i] = a[j]; a[j] = t;
+}
+return a;
+}
+
+function fill(text, values) {
+return text
+.split("{itemZh}").join(values.itemZh)
+.split("{itemEn}").join(values.itemEn)
+.split("{shopZh}").join(values.shopZh)
+.split("{shopEn}").join(values.shopEn);
+}
+
+function currentValues() {
+var industry = INDUSTRIES[state.industry];
+var item = document.getElementById("item-input").value.trim();
+var shop = document.getElementById("shop-input").value.trim();
+return {
+itemZh: item || industry.itemZh,
+itemEn: item || industry.itemEn,
+shopZh: shop || "本店",
+shopEn: shop || "our shop"
+};
+}
+
+function buildHashtags() {
+var tags = INDUSTRIES[state.industry].tags
+.concat(OCCASION_TAGS[state.occasion])
+.concat(["#SupportLocal", "#小店"]);
+/* de-duplicate, keep order */
+var seen = {}, out = [];
+tags.forEach(function (t) {
+if (!seen[t]) { seen[t] = true; out.push(t);}
+});
+return out.join(" ");
+}
+
+/* ---------- Generate 3 captions, no repeats within a generation ---------- */
+function generate() {
+var pool = TEMPLATES[state.occasion].filter(function (t) {
+return t.tone === state.tone;
+});
+if (pool.length < 3) { pool = TEMPLATES[state.occasion].slice();}
+
+var picked = null, key = "", attempts = 0;
+do {
+picked = shuffle(pool).slice(0, 3);
+key = state.industry + "|" + state.occasion + "|" + state.tone + "|" +
+picked.map(function (t) { return t.zh;}).sort().join("~");
+attempts++;
+} while (key === lastKey && attempts < 12);
+lastKey = key;
+currentPicked = picked;
+render();
+}
+
+/* Render currentPicked with the latest item/shop names (no reshuffle) */
+function render() {
+var picked = currentPicked;
+var values = currentValues();
+var hashtags = buildHashtags();
+var list = document.getElementById("caption-list");
+list.innerHTML = "";
+
+picked.forEach(function (tpl, idx) {
+var zh = fill(tpl.zh, values);
+var en = fill(tpl.en, values);
+var fullText = zh + "\n\n" + en + "\n\n" + hashtags;
+
+var card = document.createElement("article");
+card.className = "caption";
+
+var num = document.createElement("span");
+num.className = "num";
+num.textContent = "選項 Option " + (idx + 1);
+card.appendChild(num);
+
+var pZh = document.createElement("p");
+pZh.textContent = zh;
+card.appendChild(pZh);
+
+var pEn = document.createElement("p");
+pEn.textContent = en;
+pEn.style.marginTop = "10px";
+card.appendChild(pEn);
+
+var pTags = document.createElement("p");
+pTags.className = "tags";
+pTags.textContent = hashtags;
+card.appendChild(pTags);
+
+var row = document.createElement("div");
+row.className = "meta-row";
+
+var count = document.createElement("span");
+count.className = "char-count";
+count.textContent = fullText.length + " 字元 characters";
+row.appendChild(count);
+
+var btn = document.createElement("button");
+btn.type = "button";
+btn.className = "copy-btn";
+btn.textContent = "📋 複製 Copy";
+btn.addEventListener("click", function () { copyText(fullText, btn);});
+row.appendChild(btn);
+
+card.appendChild(row);
+list.appendChild(card);
+});
+}
+
+/* ---------- Copy with fallback ---------- */
+function copyText(text, btn) {
+function done() {
+var original = "📋 複製 Copy";
+btn.textContent = "✅ 已複製 Copied!";
+btn.classList.add("copied");
+setTimeout(function () {
+btn.textContent = original;
+btn.classList.remove("copied");
+}, 2000);
+}
+function fallback() {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.top = "-9999px";
+document.body.appendChild(ta);
+ta.select();
+ta.setSelectionRange(0, ta.value.length);
+try { document.execCommand("copy");} catch (e) { /* ignore */}
+document.body.removeChild(ta);
+done();
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, fallback);
+} else {
+fallback();
+}
+}
+
+/* ---------- Wire up buttons + inputs ---------- */
+document.getElementById("generate-btn").addEventListener("click", generate);
+document.getElementById("regen-btn").addEventListener("click", generate);
+document.getElementById("item-input").addEventListener("input", render);
+document.getElementById("shop-input").addEventListener("input", render);
+
+/* First set of captions on load */
+generate();
+</script>
+</body>
+</html>

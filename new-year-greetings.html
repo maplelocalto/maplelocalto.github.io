@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新年祝福語生成器 | Lunar New Year Greeting Generator — Maple Local TO</title>
+<meta name="description" content="免費新年祝福語生成器：為長輩、父母、老闆、同事、朋友同客戶即時生成傳統、輕鬆或英文對照賀年祝福，一鍵複製。Free Lunar New Year greeting generator with traditional, casual and bilingual options — copy in one tap.">
+<style>
+  :root{
+    --red:#b91c1c; --red-dark:#7f1d1d; --red-bright:#dc2626;
+    --gold:#b45309; --gold-light:#f59e0b; --gold-pale:#fef3c7;
+    --cream:#fff8ec; --card:#fffdf7; --ink:#3f2a1d; --muted:#8a6d4f;
+    --border:#f0ddba; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+  header{text-align:center;padding:28px 12px 8px}
+  .lanterns{font-size:28px;letter-spacing:14px;line-height:1}
+  h1{font-size:clamp(26px,7vw,38px);color:var(--red-dark);letter-spacing:2px;margin:10px 0 2px}
+  .subtitle{color:var(--gold);font-size:clamp(13px,3.6vw,16px);letter-spacing:1px;font-weight:600}
+  .intro{color:var(--muted);font-size:14px;margin:12px auto 0;max-width:520px}
+  .divider{display:flex;align-items:center;gap:10px;margin:22px 4px;color:var(--gold-light)}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px 18px;box-shadow:0 4px 18px rgba(180,83,9,.08);margin-bottom:18px;
+  }
+  .label{font-size:15px;font-weight:700;color:var(--red-dark);margin-bottom:4px}
+  .label .en{color:var(--muted);font-weight:500;font-size:12.5px;margin-left:6px;letter-spacing:.4px}
+  .group{margin-bottom:20px}
+  .group:last-child{margin-bottom:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+  .chip{
+    appearance:none;border:1.5px solid var(--border);background:#fff;color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;font-family:inherit;
+    transition:all .15s ease;min-height:44px;
+  }
+  .chip .en{font-size:12px;color:var(--muted);margin-left:5px}
+  .chip:hover{border-color:var(--gold-light)}
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(135deg,var(--red-bright),var(--red-dark));
+    color:#fff;border-color:var(--red-dark);box-shadow:0 3px 10px rgba(185,28,28,.3);
+  }
+  .chip[aria-pressed="true"] .en{color:var(--gold-pale)}
+  .inputs{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+  @media(min-width:520px){.inputs{grid-template-columns:1fr 1fr}}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+  .field input{
+    width:100%;padding:12px 14px;font-size:16px;font-family:inherit;color:var(--ink);
+    border:1.5px solid var(--border);border-radius:12px;background:#fff;outline:none;
+  }
+  .field input:focus{border-color:var(--gold-light);box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+  .generate{
+    width:100%;border:none;cursor:pointer;font-family:inherit;color:#fff;
+    background:linear-gradient(135deg,var(--red-bright),var(--red-dark));
+    font-size:18px;font-weight:700;letter-spacing:3px;padding:16px;border-radius:14px;
+    box-shadow:0 6px 16px rgba(185,28,28,.32);transition:transform .12s ease;min-height:56px;
+  }
+  .generate:active{transform:scale(.98)}
+  .generate .en{display:block;font-size:12px;font-weight:500;letter-spacing:1.5px;color:var(--gold-pale);margin-top:2px}
+  #results{display:none}
+  #results.show{display:block}
+  .results-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 14px}
+  .results-head h2{font-size:18px;color:var(--red-dark);letter-spacing:1px}
+  .regen{
+    appearance:none;border:1.5px solid var(--gold);background:var(--gold-pale);color:var(--gold);
+    border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;min-height:40px;
+  }
+  .regen:active{transform:scale(.97)}
+  .greeting{
+    background:var(--card);border:1px solid var(--border);border-left:5px solid var(--red);
+    border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px rgba(180,83,9,.07);
+  }
+  .greeting .zh{font-size:17px;line-height:1.85;white-space:pre-line}
+  .greeting .en-text{font-size:14.5px;color:var(--muted);line-height:1.65;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);white-space:pre-line}
+  .copy{
+    margin-top:14px;appearance:none;border:1.5px solid var(--red);background:#fff;color:var(--red);
+    border-radius:999px;padding:9px 20px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px;
+    transition:all .15s ease;
+  }
+  .copy.copied{background:var(--red);color:#fff}
+  .cta{
+    text-align:center;background:linear-gradient(135deg,var(--red-dark),var(--red));
+    color:#fff;border-radius:var(--radius);padding:26px 20px;margin-top:26px;
+    box-shadow:0 8px 22px rgba(127,29,29,.28);
+  }
+  .cta .fu{font-size:30px;color:var(--gold-light);line-height:1.2}
+  .cta h2{font-size:19px;letter-spacing:1px;margin:6px 0 4px}
+  .cta p{font-size:14px;color:#fde8e8;max-width:480px;margin:0 auto}
+  .cta a{
+    display:inline-block;margin-top:16px;background:var(--gold-light);color:var(--red-dark);
+    font-weight:800;text-decoration:none;padding:13px 28px;border-radius:999px;font-size:15.5px;letter-spacing:1px;
+  }
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-height:1.9}
+  footer .brand{color:var(--red-dark);font-weight:700;letter-spacing:1px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="lanterns" aria-hidden="true">🏮🧧🏮</div>
+    <h1>新年祝福語生成器</h1>
+    <p class="subtitle">LUNAR NEW YEAR GREETING GENERATOR</p>
+    <p class="intro">揀好對象同風格，即刻生成三句得體又窩心嘅賀年祝福，一鍵複製貼上就可以 send。<br>
+    Pick a recipient and a style, get three ready-to-send greetings, and copy in one tap.</p>
+  </header>
+
+  <div class="divider" aria-hidden="true">◆</div>
+
+  <main>
+    <section class="card" aria-label="設定 Settings">
+      <div class="group">
+        <p class="label" id="recipientLabel">送俾邊個？<span class="en">WHO IS IT FOR?</span></p>
+        <div class="chips" role="group" aria-labelledby="recipientLabel" id="recipientChips"></div>
+      </div>
+
+      <div class="group">
+        <p class="label" id="styleLabel">咩風格？<span class="en">STYLE</span></p>
+        <div class="chips" role="group" aria-labelledby="styleLabel" id="styleChips"></div>
+      </div>
+
+      <div class="group">
+        <p class="label">加埋名字（可選）<span class="en">PERSONALISE (OPTIONAL)</span></p>
+        <div class="inputs">
+          <div class="field">
+            <label for="recipientName">對方稱呼 Recipient's name</label>
+            <input id="recipientName" type="text" maxlength="30" placeholder="例如：陳婆婆 / Auntie May" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="senderName">你嘅名字 Your name</label>
+            <input id="senderName" type="text" maxlength="30" placeholder="例如：小明 / Alex" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button class="generate" id="generateBtn" type="button">生成祝福<span class="en">GENERATE GREETINGS</span></button>
+
+    <section id="results" aria-live="polite">
+      <div class="divider" aria-hidden="true">◆</div>
+      <div class="results-head">
+        <h2>揀一句你鍾意嘅 🧧</h2>
+        <button class="regen" id="regenBtn" type="button">↻ 換一批 Regenerate</button>
+      </div>
+      <div id="greetingList"></div>
+    </section>
+
+    <section class="cta">
+      <div class="fu" aria-hidden="true">福</div>
+      <h2>想要揮春同利是封自己印？</h2>
+      <p>我哋嘅農曆新年 printable pack 有揮春、利是封同賀年卡設計，下載即印，屋企同小店都啱用。<br>
+      Get our Lunar New Year printable pack — fai chun banners, red envelopes and greeting cards, ready to print at home.</p>
+      <a href="https://mapleleaf70.gumroad.com" target="_blank" rel="noopener">去 Gumroad 睇睇 →</a>
+    </section>
+  </main>
+
+  <footer>
+    <p class="brand">🍁 Maple Local TO</p>
+    <p>多倫多 × 香港雙語內容團隊 · Bilingual content for local shops in Toronto &amp; Hong Kong<br>
+    恭喜發財，萬事如意！🧧</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Greeting banks: 6 recipients x (10 traditional + 10 casual) = 120 ---------- */
+var BANKS = {
+  elders: {
+    traditional: [
+      {zh:"福如東海，壽比南山。祝您新年身體安康、笑口常開，福壽雙全。", en:"May your blessings be as vast as the Eastern Sea and your life as long as the Southern Mountain. Wishing you good health and endless smiles this New Year."},
+      {zh:"松鶴延年，福壽康寧。恭祝您新春吉祥，精神爽利，兒孫滿堂。", en:"May you enjoy longevity and peace like the pine and crane. Wishing you a joyful New Year, vibrant health, and a home full of children and grandchildren."},
+      {zh:"歲歲平安，年年有餘。祝您新年心想事成，福星高照，萬事勝意。", en:"Peace year after year, abundance year after year. May all your wishes come true and good fortune shine upon you."},
+      {zh:"龍馬精神，鶴髮童顏。恭賀新禧，祝您老當益壯，福樂綿綿。", en:"May you have the spirit of a dragon-horse and a youthful glow. Happy New Year — wishing you strength and lasting happiness."},
+      {zh:"金玉滿堂，福祿壽喜。祝您新年財源廣進，身體健康，笑逐顏開。", en:"May your home be filled with gold and jade, and with fortune, prosperity, longevity and joy. Wishing you wealth, health and bright smiles."},
+      {zh:"春回大地，萬象更新。祝您新年如意吉祥，福氣滿門，平安喜樂。", en:"As spring returns and all things are renewed, may your New Year be full of good luck, blessings at your door, peace and joy."},
+      {zh:"延年益壽，福澤綿長。恭祝您新春愉快，飲食安康，步履輕盈。", en:"May your years be long and your blessings lasting. Wishing you a happy New Year, good appetite and light, steady steps."},
+      {zh:"福壽安康，吉祥如意。祝您新年事事順心，子孫孝順，晚年幸福。", en:"Wishing you fortune, longevity, health and good luck. May everything go smoothly, with devoted children and a happy life."},
+      {zh:"壽比南山不老松，福如東海長流水。恭賀新年，祝您健康長壽，福氣常伴。", en:"May your life be like the evergreen pine of the Southern Mountain and your blessings flow like the Eastern Sea. Happy New Year — health, longevity and fortune always by your side."},
+      {zh:"五福臨門，六合同春。祝您新年福星高照，身體硬朗，闔家歡樂。", en:"May the five blessings arrive at your door and harmony fill your home. Wishing you good fortune, a strong body and family happiness."}
+    ],
+    casual: [
+      {zh:"新年快樂！祝您食得瞓得、行得走得，身體好到可以去飲茶行街，開開心心過每一天！", en:"Happy New Year! May you eat well, sleep well and stay active — healthy enough for dim sum and strolls every day!"},
+      {zh:"恭喜發財！祝您新一年笑多啲、煩少啲，孫仔孫女成日嚟探您，熱熱鬧鬧！", en:"Gong hei fat choy! More laughter, fewer worries this year — and grandchildren visiting all the time to keep things lively!"},
+      {zh:"祝您新年身體健康，麻雀枱上大殺四方，飲茶永遠有位坐！", en:"Wishing you great health this New Year — winning big at the mahjong table and always getting a seat at dim sum!"},
+      {zh:"新年進步！祝您精神爽利，眼睛精靈，睇電視唔使戴老花鏡都清清楚楚！", en:"Happy New Year! May you stay sharp and full of energy, with eyes so clear you barely need reading glasses for the TV!"},
+      {zh:"祝您福氣滿滿，利是封封都厚厚的，笑容日日都甜甜的！新年快樂！", en:"May your blessings overflow — every red envelope thick, and your smile sweet every single day. Happy New Year!"},
+      {zh:"新一年祝您唔使捱夜、唔使操心，享福享到笑唔停口！", en:"This year, no late nights and no worries — just enjoy life and keep on smiling!"},
+      {zh:"恭賀新禧！祝您行路有風、食飯有胃口，後生仔都追你唔上！", en:"Happy New Year! May you walk with a spring in your step and eat with a great appetite — the youngsters won't keep up!"},
+      {zh:"祝您新年快快樂樂，身體健健康康，想去邊度玩就去邊度玩！", en:"Wishing you a joyful, healthy New Year — free to go wherever you like, whenever you like!"},
+      {zh:"新年好！祝您心想事成，想食嘅嘢樣樣有得食，想見嘅人個個嚟探您！", en:"Happy New Year! May everything you wish for come true — every favourite dish on the table and every loved one coming to visit!"},
+      {zh:"祝您越活越後生，笑容越嚟越燦爛，新一年福氣多到用唔晒！", en:"May you grow younger with every year and your smile brighter — with more blessings than you can use! Happy New Year!"}
+    ]
+  },
+  parents: {
+    traditional: [
+      {zh:"椿萱並茂，福壽雙全。祝爸媽新年身體健康，笑口常開，福樂安康。", en:"May both of you flourish like the chun and xuan trees, blessed with fortune and longevity. Wishing Mum and Dad health, smiles and peace this New Year."},
+      {zh:"歲歲平安，年年如意。感謝爸媽多年照顧，祝新一年心想事成，萬事勝意。", en:"Peace and good wishes year after year. Thank you for all your care — may everything go your way in the year ahead."},
+      {zh:"福如東海，壽比南山。恭祝爸媽新春吉祥，精神爽利，闔家團圓。", en:"Blessings as vast as the Eastern Sea, life as long as the Southern Mountain. Wishing you a joyful New Year and a happy family reunion."},
+      {zh:"松柏長青，福澤綿長。祝爸媽新年安康喜樂，飲食安穩，步履輕盈。", en:"May you stay evergreen like pine and cypress, with lasting blessings. Wishing you health, joy, good meals and light steps."},
+      {zh:"金玉滿堂，福星高照。祝爸媽新一年財源廣進，身體硬朗，笑逐顏開。", en:"May your home be filled with gold and jade under a lucky star. Wishing you prosperity, strength and bright smiles."},
+      {zh:"春風送暖，萬象更新。祝爸媽新年如意吉祥，福氣滿門，平安順遂。", en:"As spring breezes bring warmth and renewal, may your New Year be lucky, blessed and smooth in every way."},
+      {zh:"五福臨門，六合同春。恭賀爸媽新禧，祝身體健康，心情舒暢，晚年幸福。", en:"May the five blessings come to your door. Happy New Year, Mum and Dad — health, a light heart and a happy life."},
+      {zh:"延年益壽，福壽康寧。祝爸媽新一年少啲操心、多啲享福，開開心心。", en:"Wishing you long life, fortune and peace. May this year bring fewer worries and more time to simply enjoy life."},
+      {zh:"龍馬精神，鶴髮童顏。祝爸媽新年老當益壯，精神奕奕，福樂綿綿。", en:"May you have dragon-horse spirit and a youthful glow. Wishing you strength, energy and lasting happiness this New Year."},
+      {zh:"闔家歡樂，福壽安康。祝爸媽新春愉快，子孫繞膝，幸福安康。", en:"Family joy, fortune, longevity and health. Wishing you a happy New Year surrounded by children and grandchildren."}
+    ],
+    casual: [
+      {zh:"爸媽新年快樂！祝你哋身體健康、食得瞓得，今年唔好再為我哋操心，開開心心去玩啦！", en:"Happy New Year, Mum and Dad! Stay healthy, eat and sleep well — and please stop worrying about us. Go enjoy yourselves this year!"},
+      {zh:"恭喜發財！祝爸媽新一年笑多啲、煩少啲，麻雀贏多啲，飲茶有位坐！", en:"Gong hei fat choy! More laughter, fewer worries, more mahjong wins, and always a table at dim sum!"},
+      {zh:"新年快樂！多謝爸媽一直照顧我哋，今年輪到我哋孝順你哋，帶你哋食好西！", en:"Happy New Year! Thank you for always taking care of us — this year it's our turn to treat you to something delicious!"},
+      {zh:"祝爸媽新一年身體好到可以周圍去旅行，影多啲靚相俾我哋睇！", en:"Wishing you health strong enough to travel everywhere this year — and send us lots of beautiful photos!"},
+      {zh:"新年進步！祝爸媽精神爽利，唔好捱夜煲劇，早啲瞓、早啲起身去晨運！", en:"Happy New Year! Stay full of energy — no more late-night drama binges; early to bed and up for morning exercise!"},
+      {zh:"爸媽，祝你哋新一年福氣滿滿，利是封封厚，笑容日日甜！", en:"Mum and Dad, may your blessings overflow this year — thick red envelopes and sweet smiles every day!"},
+      {zh:"恭賀新禧！祝爸媽行路有風、胃口大開，後生仔都唔夠你哋嚟！", en:"Happy New Year! A spring in your step and a great appetite — the youngsters can't keep up with you!"},
+      {zh:"新一年祝爸媽心想事成，想去邊度就去邊度，想食乜就食乜，唔使慳！", en:"May all your wishes come true this year — go wherever you want, eat whatever you like, no need to save!"},
+      {zh:"祝爸媽越活越後生，恩恩愛愛，拖住手去買餸都閃到我哋！", en:"May you grow younger together and stay sweetly in love — holding hands at the market and making us all jealous!"},
+      {zh:"新年好呀爸媽！祝你哋健健康康、快快樂樂，我哋會成日返嚟陪你哋食飯㗎！", en:"Happy New Year, Mum and Dad! Stay healthy and happy — we'll come home for dinner often, promise!"}
+    ]
+  },
+  boss: {
+    traditional: [
+      {zh:"恭賀新禧，祝您事業蒸蒸日上，宏圖大展，財源廣進，萬事勝意。", en:"Happy New Year. Wishing you a thriving career, grand ambitions realised, abundant prosperity and success in all things."},
+      {zh:"新春吉祥，祝您鴻圖大展，生意興隆，步步高陞，福星高照。", en:"Wishing you an auspicious New Year — expanding success, flourishing business, steady promotion and good fortune shining upon you."},
+      {zh:"歲序更新，祝您前程似錦，大展拳腳，業績長紅，闔家安康。", en:"As the year renews, may your future be bright, your talents fully realised, results ever-rising, and your family healthy and at peace."},
+      {zh:"恭祝新年，願您運籌帷幄，決勝千里，事業再創高峰，福祿雙全。", en:"Happy New Year. May your strategy win victories far and wide, your career reach new heights, and fortune and prosperity both be yours."},
+      {zh:"春回大地，萬象更新。祝您新一年開拓新局，財源滾滾，心想事成。", en:"Spring returns and all is renewed. Wishing you new ventures, rolling prosperity and every wish fulfilled in the year ahead."},
+      {zh:"金玉滿堂，福壽安康。祝您新春愉快，身體健康，家庭美滿，事業順遂。", en:"May your home be filled with gold and jade, with fortune and health. Wishing you a joyful New Year, a happy family and a smooth career."},
+      {zh:"龍騰四海，鳳舞九天。恭賀新禧，祝您大展宏圖，名利雙收，萬事如意。", en:"May you soar like a dragon across the seas. Happy New Year — grand plans, fame and fortune, and everything as you wish."},
+      {zh:"新年伊始，祝您高瞻遠矚，再攀高峰，團隊興旺，業績輝煌。", en:"At the start of the New Year, wishing you far-sighted vision, new peaks to climb, a thriving team and brilliant results."},
+      {zh:"福星高照，財源廣進。祝您新一年生意興隆通四海，財源茂盛達三江。", en:"Under a lucky star, may prosperity flow in from all directions — business thriving across the seas and wealth reaching every shore."},
+      {zh:"恭祝新春，願您身體安康，精神爽利，帶領團隊再創佳績，福樂綿綿。", en:"Happy New Year. Wishing you health and energy as you lead the team to new achievements, with lasting happiness."}
+    ],
+    casual: [
+      {zh:"新年快樂！祝您新一年業績爆升，開會少啲、放假多啲，身體健康最緊要！", en:"Happy New Year! May results soar this year — fewer meetings, more holidays, and above all, good health!"},
+      {zh:"恭喜發財！祝您新一年財源滾滾，煩惱清零，好運加倍！", en:"Gong hei fat choy! Rolling prosperity, zero worries and double the good luck this year!"},
+      {zh:"新年進步！多謝您過去一年嘅照顧，祝新一年事事順利，笑口常開！", en:"Happy New Year! Thank you for your guidance this past year — wishing you smooth sailing and constant smiles ahead!"},
+      {zh:"祝您新一年升職加薪樣樣齊，頭髮唔好甩，瞓覺瞓到自然醒！", en:"Wishing you promotion and a raise this year — keep all your hair, and sleep in until you wake up naturally!"},
+      {zh:"新春快樂！祝您好運連連，email 少啲、假期多啲，心情靚靚！", en:"Happy New Year! Good luck in streaks, fewer emails, more holidays and a great mood all year!"},
+      {zh:"恭賀新禧！祝您新一年想乜有乜，業績靚到唔使加班！", en:"Happy New Year! May you get everything you wish for — results so good there's no overtime needed!"},
+      {zh:"祝您新一年身體健康，精神爽利，帶住我哋繼續衝！新年快樂！", en:"Wishing you health and energy to keep leading us forward. Happy New Year!"},
+      {zh:"新年好！祝您福氣滿滿，利是封封厚，笑容日日有！", en:"Happy New Year! Blessings overflowing, thick red envelopes and smiles every day!"},
+      {zh:"祝您新一年煩惱拜拜、好運嚟嚟，工作順利，生活美滿！", en:"May worries wave goodbye and good luck come knocking — smooth work and a wonderful life this year!"},
+      {zh:"新春愉快！祝您新一年心想事成，家庭幸福，事業再上一層樓！", en:"Happy New Year! Every wish fulfilled, a happy family, and your career up another level!"}
+    ]
+  },
+  colleagues: {
+    traditional: [
+      {zh:"恭賀新禧，祝各位新一年工作順利，步步高陞，身體健康，萬事如意。", en:"Happy New Year, everyone. Wishing you smooth work, steady promotion, good health and everything as you wish."},
+      {zh:"新春吉祥，祝大家事業有成，財源廣進，闔家安康，笑口常開。", en:"Wishing you all an auspicious New Year — career success, prosperity, family health and constant smiles."},
+      {zh:"歲歲平安，年年有餘。祝各位新一年心想事成，前程似錦，福星高照。", en:"Peace and abundance year after year. May your wishes come true, your future shine bright, and good fortune watch over you."},
+      {zh:"春回大地，萬象更新。祝大家新一年開拓新局，業績長紅，生活美滿。", en:"Spring returns and all is renewed. Wishing everyone new ventures, ever-rising results and a wonderful life."},
+      {zh:"金玉滿堂，福祿雙全。恭祝各位新春愉快，身體健康，家庭幸福。", en:"Gold and jade filling your homes, fortune and prosperity both yours. Happy New Year — health and family happiness to all."},
+      {zh:"龍馬精神，意氣風發。祝大家新一年大展拳腳，再創佳績，萬事勝意。", en:"Dragon-horse spirit and soaring morale. Wishing everyone room to shine, new achievements and success in all things."},
+      {zh:"五福臨門，六合同春。祝各位新年福氣滿門，工作順遂，生活安康。", en:"May the five blessings arrive at your doors. Wishing you abundant fortune, smooth work and a healthy, peaceful life."},
+      {zh:"新年伊始，祝大家高瞻遠矚，攜手共進，團隊興旺，業績輝煌。", en:"At the year's start, wishing everyone far-sighted vision and teamwork — a thriving team and brilliant results together."},
+      {zh:"福星高照，財源廣進。恭賀新禧，祝各位升職加薪，笑逐顏開。", en:"Under a lucky star with prosperity flowing in — Happy New Year! Promotions, raises and bright smiles for everyone."},
+      {zh:"恭祝新春，願大家身體安康，精神爽利，工作生活兩得意，福樂綿綿。", en:"Happy New Year. Wishing everyone health and energy, balance between work and life, and lasting happiness."}
+    ],
+    casual: [
+      {zh:"新年快樂呀各位！祝大家新一年唔使加班、唔使捱夜，準時收工去食好西！", en:"Happy New Year, everyone! No overtime, no late nights this year — clock out on time and go eat something great!"},
+      {zh:"恭喜發財！祝大家新一年人工加多啲、煩惱少啲，利是封封厚！", en:"Gong hei fat choy! Bigger raises, fewer worries and thick red envelopes for everyone!"},
+      {zh:"新年進步！祝各位升職加薪樣樣齊，開會唔使再扮忙！", en:"Happy New Year! Promotions and raises all round — and no more pretending to look busy in meetings!"},
+      {zh:"祝大家新一年 email 清零、假期用唔晒，心情日日靚靚！", en:"Wishing everyone an empty inbox, more holidays than you can use, and a great mood every day!"},
+      {zh:"新春快樂！多謝大家過去一年嘅幫忙，新一年繼續互相照應，一齊衝！", en:"Happy New Year! Thanks for all your help this past year — let's keep looking out for each other and push forward together!"},
+      {zh:"祝各位新一年身體健康，頭髮茂盛，瞓覺瞓到自然醒！", en:"Health, a full head of hair, and sleeping in until you wake naturally — that's my New Year wish for you all!"},
+      {zh:"恭賀新禧！祝大家好運連連，抽獎中大獎，買乜都平！", en:"Happy New Year! Streaks of good luck, winning the big lucky draw, and discounts on everything you buy!"},
+      {zh:"新年好呀！祝大家煩惱拜拜、好運嚟嚟，工作順利，生活開心！", en:"Happy New Year! Worries goodbye, good luck hello — smooth work and a happy life!"},
+      {zh:"祝大家新一年心想事成，想放假就放假，想食乜就食乜！", en:"May every wish come true this year — holidays whenever you want, and whatever food you're craving!"},
+      {zh:"新春愉快各位！祝大家福氣滿滿，笑容日日有，team 氣氛越嚟越好！", en:"Happy New Year, team! Blessings overflowing, smiles daily, and even better team vibes ahead!"}
+    ]
+  },
+  friends: {
+    traditional: [
+      {zh:"恭賀新禧，祝你新一年身體健康，心想事成，萬事如意，福星高照。", en:"Happy New Year! Wishing you health, every wish fulfilled, everything as you hope, and good fortune shining on you."},
+      {zh:"歲歲平安，年年有餘。祝你新春吉祥，財源廣進，笑口常開。", en:"Peace and abundance year after year. Wishing you an auspicious New Year, prosperity and constant smiles."},
+      {zh:"春回大地，萬象更新。祝你新一年前程似錦，大展拳腳，生活美滿。", en:"Spring returns and all is renewed. Wishing you a bright future, room to shine and a wonderful life."},
+      {zh:"金玉滿堂，福祿雙全。恭祝新年，願你家庭幸福，事業順遂，福樂綿綿。", en:"Gold and jade in your home, fortune and prosperity both yours. Happy New Year — family happiness, smooth career and lasting joy."},
+      {zh:"龍馬精神，意氣風發。祝你新一年步步高陞，再創佳績，萬事勝意。", en:"Dragon-horse spirit and soaring morale. Wishing you steady rises, new achievements and success in all things."},
+      {zh:"五福臨門，六合同春。祝你新年福氣滿門，平安喜樂，心想事成。", en:"May the five blessings arrive at your door. Wishing you abundant fortune, peace, joy and every wish fulfilled."},
+      {zh:"福如東海，壽比南山。祝你新春愉快，身體安康，闔家團圓。", en:"Blessings as vast as the Eastern Sea, life as long as the Southern Mountain. Happy New Year — health and family reunion."},
+      {zh:"新年伊始，祝你高瞻遠矚，宏圖大展，名利雙收，笑逐顏開。", en:"At the year's start, wishing you far-sighted vision, grand ambitions, fame and fortune, and bright smiles."},
+      {zh:"福星高照，財源滾滾。恭賀新禧，祝你好運連連，事事順心。", en:"Under a lucky star with prosperity rolling in — Happy New Year! Streaks of good luck and everything going your way."},
+      {zh:"恭祝新春，願你精神爽利，飲食安康，友誼長存，福壽安康。", en:"Happy New Year. Wishing you energy, good health, lasting friendship, fortune and longevity."}
+    ],
+    casual: [
+      {zh:"新年快樂呀！祝你新一年食極唔肥、瞓極唔攰，銀行戶口越嚟越厚！", en:"Happy New Year! Eat without gaining weight, sleep without ever feeling tired, and watch that bank account grow thicker!"},
+      {zh:"恭喜發財！祝你新一年好運爆棚，抽獎中大獎，買六合彩中頭獎！", en:"Gong hei fat choy! Luck exploding this year — win the lucky draw and hit the lottery jackpot!"},
+      {zh:"新年進步！祝你升職加薪、出 pool 成功，樣樣都順順利利！", en:"Happy New Year! Promotion, a raise, and success in love — everything going smoothly!"},
+      {zh:"祝你新一年煩惱清零、快樂加倍，約食飯永遠唔使排隊！", en:"Zero worries and double the happiness this year — and never a queue when we go out to eat!"},
+      {zh:"新春快樂！祝你身體健康，頭髮茂盛，影相唔使再用 filter！", en:"Happy New Year! Great health, a full head of hair, and photos that need no filter!"},
+      {zh:"恭賀新禧！祝你新一年想去旅行就去旅行，想瞓晏覺就瞓晏覺，自由自在！", en:"Happy New Year! Travel whenever you want, sleep in whenever you like — total freedom this year!"},
+      {zh:"新年好呀老友！祝你福氣滿滿，利是收到手軟，笑到見牙唔見眼！", en:"Happy New Year, my friend! Blessings overflowing, red envelopes until your hands are tired, and laughing till your eyes disappear!"},
+      {zh:"祝你新一年心想事成，暗戀嘅人主動搵你，討厭嘅人自動消失！", en:"May every wish come true — your crush messages you first, and annoying people vanish on their own!"},
+      {zh:"新春愉快！祝你工作唔使加班，生活多姿多彩，我哋成日有得聚！", en:"Happy New Year! No overtime at work, a colourful life, and plenty of get-togethers for us!"},
+      {zh:"祝你新一年越嚟越靚／越嚟越型，財源滾滾，好運連連，唔好唔記得請我食飯呀！", en:"May you look better and better this year, with prosperity rolling in and luck in streaks — and don't forget to treat me to dinner!"}
+    ]
+  },
+  clients: {
+    traditional: [
+      {zh:"恭賀新禧，感謝貴公司一直以來的支持。祝新一年生意興隆，財源廣進，萬事勝意。", en:"Happy New Year, and thank you for your continued support. Wishing your company flourishing business, abundant prosperity and success in all things."},
+      {zh:"新春吉祥，祝貴公司鴻圖大展，業績長紅，步步高陞，福星高照。", en:"Wishing your company an auspicious New Year — expanding success, ever-rising results, steady growth and good fortune shining upon you."},
+      {zh:"歲序更新，祝您事業蒸蒸日上，宏圖大展，闔家安康，心想事成。", en:"As the year renews, wishing you a thriving career, grand ambitions realised, family health and every wish fulfilled."},
+      {zh:"春回大地，萬象更新。祝貴公司新一年開拓新局，客似雲來，財源滾滾。", en:"Spring returns and all is renewed. Wishing your company new ventures, customers arriving like clouds, and prosperity rolling in."},
+      {zh:"金玉滿堂，福祿雙全。恭祝新年，願您身體健康，家庭美滿，生意順遂。", en:"Gold and jade in your home, fortune and prosperity both yours. Happy New Year — health, a happy family and smooth business."},
+      {zh:"龍騰四海，鳳舞九天。祝貴公司大展宏圖，名利雙收，再創高峰。", en:"May your company soar like a dragon across the seas — grand plans, fame and fortune, and new heights reached."},
+      {zh:"五福臨門，六合同春。祝您新年福氣滿門，工作順利，生活安康。", en:"May the five blessings arrive at your door. Wishing you abundant fortune, smooth work and a healthy, peaceful life."},
+      {zh:"新年伊始，祝貴公司高瞻遠矚，團隊興旺，業績輝煌，合作愉快。", en:"At the year's start, wishing your company far-sighted vision, a thriving team, brilliant results and happy collaboration."},
+      {zh:"福星高照，生意興隆通四海，財源茂盛達三江。恭賀新禧，祝萬事如意。", en:"Under a lucky star, may business thrive across the seas and wealth reach every shore. Happy New Year — everything as you wish."},
+      {zh:"恭祝新春，感謝您過去一年的信任。祝新一年身體安康，精神爽利，福樂綿綿。", en:"Happy New Year, and thank you for your trust this past year. Wishing you health, energy and lasting happiness."}
+    ],
+    casual: [
+      {zh:"新年快樂！多謝您一直支持，祝新一年生意興隆，客似雲來，笑口常開！", en:"Happy New Year! Thank you for your support — wishing you flourishing business, customers galore and constant smiles!"},
+      {zh:"恭喜發財！祝您新一年財源滾滾，訂單多到接唔晒，身體健康最緊要！", en:"Gong hei fat choy! Prosperity rolling in and more orders than you can handle — and above all, good health!"},
+      {zh:"新年進步！祝您新一年事事順利，煩惱清零，好運加倍！", en:"Happy New Year! Everything smooth, worries at zero and good luck doubled this year!"},
+      {zh:"新春快樂！感謝您過去一年的照顧，祝新一年合作愉快，一齊再創佳績！", en:"Happy New Year! Thank you for your partnership this past year — here's to happy collaboration and new achievements together!"},
+      {zh:"祝您新一年福氣滿滿，生意越做越大，假期越放越多！", en:"Blessings overflowing this year — business growing bigger and holidays getting longer!"},
+      {zh:"恭賀新禧！祝您好運連連，業績爆升，收工準時，笑容日日有！", en:"Happy New Year! Streaks of good luck, soaring results, finishing work on time and smiles every day!"},
+      {zh:"新年好！祝您心想事成，家庭幸福，事業再上一層樓！", en:"Happy New Year! Every wish fulfilled, a happy family and your business up another level!"},
+      {zh:"祝您新一年身體健康，精神爽利，帶領團隊繼續衝！新年快樂！", en:"Wishing you health and energy to keep leading your team forward. Happy New Year!"},
+      {zh:"新春愉快！祝您煩惱拜拜、好運嚟嚟，新一年順順利利！", en:"Happy New Year! Worries goodbye, good luck hello — smooth sailing all year!"},
+      {zh:"祝您新一年利是封封厚，笑容日日甜，生意興隆通四海！", en:"Thick red envelopes, sweet smiles daily, and business thriving across the seas this year!"}
+    ]
+  }
+};
+
+var RECIPIENTS = [
+  {id:"elders",     zh:"長輩", en:"Elders"},
+  {id:"parents",    zh:"父母", en:"Parents"},
+  {id:"boss",       zh:"老闆", en:"Boss"},
+  {id:"colleagues", zh:"同事", en:"Colleagues"},
+  {id:"friends",    zh:"朋友", en:"Friends"},
+  {id:"clients",    zh:"客戶", en:"Clients"}
+];
+var STYLES = [
+  {id:"traditional", zh:"傳統",     en:"Traditional"},
+  {id:"casual",      zh:"輕鬆",     en:"Casual"},
+  {id:"bilingual",   zh:"英文對照", en:"With English"}
+];
+
+var state = { recipient:"elders", style:"traditional" };
+
+function buildChips(containerId, items, key){
+  var box = document.getElementById(containerId);
+  items.forEach(function(item){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.setAttribute("aria-pressed", state[key] === item.id ? "true" : "false");
+    btn.innerHTML = item.zh + '<span class="en">' + item.en + "</span>";
+    btn.addEventListener("click", function(){
+      state[key] = item.id;
+      Array.prototype.forEach.call(box.children, function(c){ c.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+    });
+    box.appendChild(btn);
+  });
+}
+buildChips("recipientChips", RECIPIENTS, "recipient");
+buildChips("styleChips", STYLES, "style");
+
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function personalise(greeting, recipientName, senderName, withEnglish){
+  var zh = greeting.zh, en = greeting.en;
+  if (recipientName){
+    zh = recipientName + "：\n" + zh;
+    en = "Dear " + recipientName + ",\n" + en;
+  }
+  if (senderName){
+    zh = zh + "\n—— " + senderName + " 敬賀";
+    en = en + "\n— Best wishes, " + senderName;
+  }
+  return { zh: zh, en: withEnglish ? en : null };
+}
+
+function generate(){
+  var bank = BANKS[state.recipient];
+  var pool, withEnglish = false;
+  if (state.style === "traditional"){ pool = bank.traditional; }
+  else if (state.style === "casual"){ pool = bank.casual; }
+  else { pool = bank.traditional.concat(bank.casual); withEnglish = true; }
+
+  var recipientName = document.getElementById("recipientName").value.trim();
+  var senderName = document.getElementById("senderName").value.trim();
+  var picks = shuffle(pool).slice(0, 3);
+
+  var list = document.getElementById("greetingList");
+  list.innerHTML = "";
+
+  picks.forEach(function(g){
+    var final = personalise(g, recipientName, senderName, withEnglish);
+
+    var card = document.createElement("article");
+    card.className = "greeting";
+
+    var zhEl = document.createElement("p");
+    zhEl.className = "zh";
+    zhEl.textContent = final.zh;
+    card.appendChild(zhEl);
+
+    if (final.en){
+      var enEl = document.createElement("p");
+      enEl.className = "en-text";
+      enEl.textContent = final.en;
+      card.appendChild(enEl);
+    }
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "copy";
+    copyBtn.textContent = "📋 複製 Copy";
+    copyBtn.addEventListener("click", function(){
+      var text = final.en ? final.zh + "\n" + final.en : final.zh;
+      copyText(text, copyBtn);
+    });
+    card.appendChild(copyBtn);
+
+    list.appendChild(card);
+  });
+
+  var results = document.getElementById("results");
+  results.classList.add("show");
+  results.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function copyText(text, btn){
+  function done(){
+    btn.textContent = "✓ 已複製 Copied!";
+    btn.classList.add("copied");
+    setTimeout(function(){
+      btn.textContent = "📋 複製 Copy";
+      btn.classList.remove("copied");
+    }, 2000);
+  }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly","");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+
+document.getElementById("generateBtn").addEventListener("click", generate);
+document.getElementById("regenBtn").addEventListener("click", generate);
+</script>
+</body>
+</html>

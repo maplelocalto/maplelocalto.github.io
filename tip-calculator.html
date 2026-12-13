@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多倫多小費計算機 Toronto Tip Calculator | Maple Local TO</title>
+<meta name="description" content="免費多倫多小費計算機：輸入帳單金額、安省 HST 13% 包稅／未包稅切換、10–25% 小費預設同自訂滑桿、分帳人數，即時計出稅前小費、總額同每人金額。Free Toronto tip calculator with Ontario HST, pre-tax tipping, presets, custom slider and bill splitting.">
+<meta name="theme-color" content="#C0392B">
+<style>
+  :root{
+    --cream:#FFF8EC; --card:#FFFDF7; --red:#C0392B; --red-dark:#96281B;
+    --ink:#2B2118; --muted:#7A6A5C; --line:#EADFC8; --soft:#FBEED3;
+    --radius:18px; --shadow:0 10px 30px rgba(150,40,27,.10);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    line-height:1.55;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+  header{text-align:center;padding:18px 8px 8px}
+  .leaf{font-size:40px;line-height:1}
+  h1{font-size:clamp(26px,6vw,38px);margin:8px 0 2px;letter-spacing:.02em}
+  h1 .en{display:block;font-size:clamp(15px,3.6vw,20px);color:var(--red);font-weight:700;letter-spacing:.04em}
+  .sub{color:var(--muted);margin:8px auto 0;max-width:560px;font-size:15px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin-top:18px;
+  }
+  label.lbl{display:block;font-weight:700;margin:0 0 8px;font-size:16px}
+  label.lbl .en{color:var(--muted);font-weight:600;font-size:13px;margin-left:6px}
+  .field{margin-bottom:20px}
+  .field:last-child{margin-bottom:0}
+  .amount-row{display:flex;align-items:stretch;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .amount-row:focus-within{border-color:var(--red)}
+  .currency{display:flex;align-items:center;padding:0 14px;background:var(--soft);font-weight:800;color:var(--red-dark);font-size:18px}
+  input[type="number"]{
+    flex:1;min-width:0;border:0;outline:0;padding:14px 12px;font-size:24px;font-weight:700;color:var(--ink);background:#fff;
+    -moz-appearance:textfield;appearance:textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .hint{color:var(--muted);font-size:13px;margin-top:6px}
+  /* Segmented toggle */
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{
+    appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 8px;
+    font:inherit;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;min-height:56px;
+  }
+  .seg button small{display:block;font-weight:600;font-size:12px;margin-top:2px}
+  .seg button[aria-pressed="true"]{border-color:var(--red);background:var(--red);color:#fff}
+  .seg button:focus-visible,.preset:focus-visible,.stepper button:focus-visible,a:focus-visible{outline:3px solid rgba(192,57,43,.45);outline-offset:2px}
+  /* Presets */
+  .presets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .preset{
+    appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 2px;
+    font:inherit;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer;min-height:52px;
+  }
+  .preset[aria-pressed="true"]{border-color:var(--red);background:var(--red);color:#fff}
+  .slider-row{display:flex;align-items:center;gap:14px;margin-top:14px}
+  input[type="range"]{flex:1;min-width:0;accent-color:var(--red);height:36px;cursor:pointer}
+  .pct{
+    min-width:76px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;
+    padding:8px 6px;font-weight:800;font-size:20px;color:var(--red-dark);
+  }
+  .pct small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  /* Stepper */
+  .stepper{display:flex;align-items:center;gap:14px}
+  .stepper button{
+    appearance:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--red);
+    background:#fff;color:var(--red);font-size:26px;font-weight:800;cursor:pointer;line-height:1;flex:none;
+  }
+  .stepper button:active{background:var(--red);color:#fff}
+  .people{flex:1;text-align:center;font-size:24px;font-weight:800}
+  .people small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer;font-size:15px}
+  .check input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:1px;cursor:pointer}
+  .check .en{color:var(--muted);font-size:13px}
+  /* Results */
+  .results{background:var(--red);color:#fff;border-radius:var(--radius);padding:20px;margin-top:18px;box-shadow:var(--shadow)}
+  .results h2{margin:0 0 14px;font-size:19px}
+  .results h2 .en{font-size:13px;opacity:.85;font-weight:600;margin-left:6px}
+  .rrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+  .rrow:last-of-type{border-bottom:0}
+  .rrow .k{font-size:15px}
+  .rrow .k .en{display:block;font-size:12px;opacity:.85}
+  .rrow .v{font-size:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rrow.big .v{font-size:32px}
+  .rrow.big .k{font-weight:800;font-size:17px}
+  .note{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px}
+  .note .en{opacity:.9;font-size:13px}
+  /* Content */
+  h2.sec{font-size:22px;margin:30px 0 4px}
+  h2.sec .en{color:var(--red);font-size:15px;margin-left:6px}
+  .sec-sub{color:var(--muted);margin:0 0 6px;font-size:14px}
+  .norm{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .norm:last-child{border-bottom:0}
+  .norm .icon{font-size:26px;flex:none;width:40px;text-align:center}
+  .norm h3{margin:0;font-size:16px}
+  .norm h3 .range{color:var(--red);white-space:nowrap}
+  .norm p{margin:3px 0 0;font-size:14.5px}
+  .norm p.en{color:var(--muted);font-size:13.5px}
+  .callout{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14.5px}
+  .callout strong{color:var(--red-dark)}
+  .callout .en{color:var(--muted);font-size:13.5px}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+  caption{text-align:left;padding:12px 14px 4px;font-weight:700;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;font-size:14.5px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--soft);color:var(--red-dark)}
+  tbody tr:last-child td{border-bottom:0}
+  td small{color:var(--muted);display:block;font-size:12px}
+  footer{text-align:center;margin-top:36px;padding:24px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  footer .brand{font-weight:800;font-size:18px}
+  footer p{color:var(--muted);font-size:14px;margin:6px auto;max-width:520px}
+  .cta{
+    display:inline-block;margin-top:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;
+    padding:13px 22px;border-radius:999px;font-size:15px;
+  }
+  .cta:active{background:var(--red-dark)}
+  .fine{font-size:12px;color:var(--muted);margin-top:14px}
+  @media (min-width:640px){
+    .wrap{padding:28px 20px 48px}
+    .card{padding:26px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .two .field{margin-bottom:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="leaf" aria-hidden="true">🍁</div>
+    <h1>多倫多小費計算機<span class="en">Toronto Tip Calculator</span></h1>
+    <p class="sub">入帳單金額，揀小費 %，即刻知俾幾多、每人幾多。跟本地習慣：小費以<strong>稅前金額</strong>計算。<br>
+    Enter the bill, pick a tip %, and see the tip, total and per-person amount — calculated on the <strong>pre-tax</strong> subtotal, the local norm.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-label="小費計算機 Tip calculator">
+      <div class="field">
+        <label class="lbl" for="amount">帳單金額<span class="en">Bill amount (CAD)</span></label>
+        <div class="amount-row">
+          <span class="currency" aria-hidden="true">$</span>
+          <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" value="100" aria-describedby="amount-hint">
+        </div>
+        <p class="hint" id="amount-hint">睇下張單：你入嘅金額包唔包 HST？下面揀啱就得。Check your bill — does the amount you entered include HST? Pick below.</p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="tax-lbl">安省 HST 13%<span class="en">Ontario HST 13%</span></span>
+        <div class="seg" role="group" aria-labelledby="tax-lbl">
+          <button type="button" id="tax-excluded" aria-pressed="true">未包稅<small>Tax not included</small></button>
+          <button type="button" id="tax-included" aria-pressed="false">已包稅<small>Tax included</small></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="tip-lbl">小費百分比<span class="en">Tip percentage</span></span>
+        <div class="presets" role="group" aria-labelledby="tip-lbl">
+          <button type="button" class="preset" data-tip="10" aria-pressed="false">10%</button>
+          <button type="button" class="preset" data-tip="15" aria-pressed="false">15%</button>
+          <button type="button" class="preset" data-tip="18" aria-pressed="true">18%</button>
+          <button type="button" class="preset" data-tip="20" aria-pressed="false">20%</button>
+          <button type="button" class="preset" data-tip="25" aria-pressed="false">25%</button>
+        </div>
+        <div class="slider-row">
+          <input id="slider" type="range" min="0" max="30" step="0.5" value="18" aria-label="自訂小費百分比 Custom tip percentage">
+          <div class="pct"><span id="pct-val">18%</span><small>自訂 Custom</small></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="people-lbl">分帳人數<span class="en">Split between</span></span>
+        <div class="stepper" role="group" aria-labelledby="people-lbl">
+          <button type="button" id="minus" aria-label="減少人數 Fewer people">−</button>
+          <div class="people"><span id="people-val">2</span> 人<small>people</small></div>
+          <button type="button" id="plus" aria-label="增加人數 More people">+</button>
+        </div>
+        <label class="check" for="roundup">
+          <input type="checkbox" id="roundup">
+          <span>每人向上湊整到最接近嘅 $1（方便俾現金／轉帳）<br><span class="en">Round each person's share up to the nearest $1</span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="results" aria-live="polite" aria-label="計算結果 Results">
+      <h2>計算結果<span class="en">Results</span></h2>
+      <div class="rrow"><span class="k">稅前金額<span class="en">Pre-tax subtotal</span></span><span class="v" id="r-pretax">$100.00</span></div>
+      <div class="rrow"><span class="k">HST 13%<span class="en">Ontario HST</span></span><span class="v" id="r-tax">$13.00</span></div>
+      <div class="rrow"><span class="k">小費（以稅前計）<span class="en" id="r-tip-label">Tip on pre-tax (18%)</span></span><span class="v" id="r-tip">$18.00</span></div>
+      <div class="rrow big"><span class="k">總額<span class="en">Total</span></span><span class="v" id="r-total">$131.00</span></div>
+      <div class="rrow big"><span class="k">每人俾<span class="en" id="r-per-label">Per person (2 people)</span></span><span class="v" id="r-per">$65.50</span></div>
+      <div class="note" id="r-note"></div>
+    </section>
+
+    <h2 class="sec">多倫多俾小費慣例<span class="en">Local tipping norms</span></h2>
+    <p class="sec-sub">以下係一般慣例，唔係法律規定；俾幾多最終睇服務質素同你心意。These are common customs, not legal requirements — the amount is ultimately up to you and the service you received.</p>
+
+    <section class="card" aria-label="小費慣例 Tipping norms">
+      <div class="norm">
+        <div class="icon" aria-hidden="true">🍽️</div>
+        <div>
+          <h3>餐廳堂食 <span class="range">15–20%+</span></h3>
+          <p>一般服務 15–18%，好服務 20%，出色嘅可以 20–25%。好多餐廳部卡機預設由 18% 起跳，記得可以自己改。</p>
+          <p class="en">Sit-down restaurants: 15–18% for standard service, 20% for good service, 20–25% for excellent. Card machines often start presets at 18% — you can always change it.</p>
+        </div>
+      </div>
+      <div class="norm">
+        <div class="icon" aria-hidden="true">☕</div>
+        <div>
+          <h3>咖啡店／外賣自取 <span class="range">0–15%</span></h3>
+          <p>買杯咖啡可以俾 $1–2 或者 10–15%，唔俾亦好常見；外賣自取 0–10% 屬自願，唔使有壓力。</p>
+          <p class="en">Cafés &amp; takeout: $1–2 or 10–15% is appreciated but optional; 0–10% for pickup orders, no pressure.</p>
+        </div>
+      </div>
+      <div class="norm">
+        <div class="icon" aria-hidden="true">🛵</div>
+        <div>
+          <h3>外賣送遞 <span class="range">15–20%</span></h3>
+          <p>建議最少 $3–5；天氣差、路程遠或者張單大，就俾多啲。留意平台收嘅「服務費」唔等於俾送遞員嘅小費。</p>
+          <p class="en">Delivery: 15–20% with a $3–5 minimum; more in bad weather or for long trips. A platform “service fee” is not the courier's tip.</p>
+        </div>
+      </div>
+      <div class="norm">
+        <div class="icon" aria-hidden="true">💇</div>
+        <div>
+          <h3>髮型屋／美容 <span class="range">15–20%</span></h3>
+          <p>剪髮、美甲、按摩一般俾 15–20%；如果係老闆親自服務，慣例上可以俾少啲或者唔俾，但俾都無妨。</p>
+          <p class="en">Hair salon, nails &amp; spa: 15–20% is standard. Tipping the owner is traditionally optional, though always welcome.</p>
+        </div>
+      </div>
+      <div class="norm">
+        <div class="icon" aria-hidden="true">🚕</div>
+        <div>
+          <h3>的士／網約車 <span class="range">10–20%</span></h3>
+          <p>的士一般 10–15% 或者湊整；Uber／Lyft 類網約車 15–20% 較常見，幫手搬行李可以再加。</p>
+          <p class="en">Taxi &amp; rideshare: 10–15% (or round up) for taxis; 15–20% is common on rideshare apps, extra if they help with luggage.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p style="margin:0"><strong>小費以稅前金額計。</strong>本地慣例係用未加 HST 嘅小計嚟計小費，唔係連稅總額。部卡機如果用連稅金額計，你俾嘅會多少少——上面結果欄有列明差額，你可以自己揀。</p>
+        <p class="en" style="margin:6px 0 0"><strong>Tip on the pre-tax subtotal.</strong> The local norm is to tip on the amount before HST, not the tax-inclusive total. If a card machine calculates on the post-tax amount you'll pay a bit more — the results above show the difference so you can decide.</p>
+      </div>
+      <div class="callout">
+        <p style="margin:0"><strong>服務費 ≠ 小費。</strong>大枱（通常 6–8 人或以上）餐廳可能會自動加 15–18%「服務費／gratuity」，埋單前睇清楚——已經收咗就唔使再俾足，除非服務特別好想再加。</p>
+        <p class="en" style="margin:6px 0 0"><strong>Service charge ≠ tip.</strong> Large groups (often 6–8+) may have an automatic 15–18% gratuity added. Check the bill first — if it's already there, no need to tip again unless service was exceptional.</p>
+      </div>
+      <div class="callout">
+        <p style="margin:0"><strong>湊整小貼士。</strong>俾現金可以向上湊整到最接近嘅 $1 或 $5；分帳時每人湊整最方便，唔使找散紙。上面有個「每人湊整」選項幫你計。</p>
+        <p class="en" style="margin:6px 0 0"><strong>Rounding.</strong> With cash, rounding up to the nearest $1 or $5 is common. When splitting, rounding each share up keeps things simple — use the round-up option above.</p>
+      </div>
+    </section>
+
+    <h2 class="sec">快速參考表<span class="en">Quick reference</span></h2>
+    <p class="sec-sub">稅前帳單 × 常見小費 %，總額已包 13% HST。Pre-tax bill × common tip %, totals include 13% HST.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>唔同帳單金額嘅小費同總額 Tip &amp; total by bill size (CAD)</caption>
+        <thead>
+          <tr>
+            <th scope="col">稅前帳單<br>Pre-tax bill</th>
+            <th scope="col">15% 小費<br>15% tip</th>
+            <th scope="col">18% 小費<br>18% tip</th>
+            <th scope="col">20% 小費<br>20% tip</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>$50.00</td><td>$7.50<small>總額 Total $64.00</small></td><td>$9.00<small>總額 Total $65.50</small></td><td>$10.00<small>總額 Total $66.50</small></td></tr>
+          <tr><td>$80.00</td><td>$12.00<small>總額 Total $102.40</small></td><td>$14.40<small>總額 Total $104.80</small></td><td>$16.00<small>總額 Total $106.40</small></td></tr>
+          <tr><td>$100.00</td><td>$15.00<small>總額 Total $128.00</small></td><td>$18.00<small>總額 Total $131.00</small></td><td>$20.00<small>總額 Total $133.00</small></td></tr>
+          <tr><td>$150.00</td><td>$22.50<small>總額 Total $192.00</small></td><td>$27.00<small>總額 Total $196.50</small></td><td>$30.00<small>總額 Total $199.50</small></td></tr>
+          <tr><td>$200.00</td><td>$30.00<small>總額 Total $256.00</small></td><td>$36.00<small>總額 Total $262.00</small></td><td>$40.00<small>總額 Total $266.00</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <div class="brand">🍁 Maple Local TO</div>
+    <p>幫多倫多同香港小店做雙語內容嘅小團隊。想睇我哋嘅雙語小店內容包（餐廳、美容、節日等）？<br>
+    A small bilingual content team for Toronto &amp; Hong Kong shops. Browse our bilingual content packs for restaurants, salons, holidays and more.</p>
+    <a class="cta" href="https://mapleleaf70.gumroad.com" target="_blank" rel="noopener">去 Gumroad 睇內容包 · Shop on Gumroad</a>
+    <p class="fine">免費工具，唔使登記，唔收集任何資料，離線都用到。Free tool — no sign-up, no tracking, works offline.<br>
+    小費慣例只供參考，唔構成任何建議。Tipping norms are general guidance only.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var HST = 0.13;
+  var state = { includesTax: false, tipPct: 18, people: 2 };
+
+  var amountEl = document.getElementById("amount");
+  var sliderEl = document.getElementById("slider");
+  var pctValEl = document.getElementById("pct-val");
+  var peopleValEl = document.getElementById("people-val");
+  var roundEl = document.getElementById("roundup");
+  var taxInBtn = document.getElementById("tax-included");
+  var taxOutBtn = document.getElementById("tax-excluded");
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll(".preset"));
+
+  function fmt(n) {
+    return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function fmtPct(p) {
+    return (Math.round(p * 10) / 10).toString().replace(/\.0$/, "") + "%";
+  }
+
+  // Core math: tip is calculated on the pre-tax subtotal (local norm).
+  function calculate(amount, includesTax, tipPct, people, roundUp) {
+    var preTax = includesTax ? amount / (1 + HST) : amount;
+    var tax = includesTax ? amount - preTax : amount * HST;
+    var billWithTax = preTax + tax;
+    var tip = preTax * tipPct / 100;
+    var total = billWithTax + tip;
+    var perPerson = people > 0 ? total / people : total;
+    if (roundUp) { perPerson = Math.ceil(perPerson); }
+    var tipPostTax = billWithTax * tipPct / 100;
+    return {
+      preTax: preTax, tax: tax, billWithTax: billWithTax, tip: tip,
+      total: total, perPerson: perPerson,
+      tipPostTax: tipPostTax, diff: tipPostTax - tip
+    };
+  }
+
+  function render() {
+    var amount = parseFloat(amountEl.value);
+    if (!isFinite(amount) || amount < 0) { amount = 0; }
+    var r = calculate(amount, state.includesTax, state.tipPct, state.people, roundEl.checked);
+
+    document.getElementById("r-pretax").textContent = fmt(r.preTax);
+    document.getElementById("r-tax").textContent = fmt(r.tax);
+    document.getElementById("r-tip").textContent = fmt(r.tip);
+    document.getElementById("r-tip-label").textContent =
+      "Tip on pre-tax (" + fmtPct(state.tipPct) + ")";
+    document.getElementById("r-total").textContent = fmt(r.total);
+    document.getElementById("r-per").textContent = fmt(r.perPerson);
+    document.getElementById("r-per-label").textContent =
+      "Per person (" + state.people + (state.people === 1 ? " person" : " people") + ")" +
+      (roundEl.checked ? " · rounded up" : "");
+
+    var note = document.getElementById("r-note");
+    if (amount > 0 && state.tipPct > 0) {
+      note.innerHTML =
+        "如果小費以<strong>連稅金額</strong>計，會係 " + fmt(r.tipPostTax) +
+        "，比稅前計法多 " + fmt(r.diff) + "。本地慣例係稅前計，上面總額已經跟稅前計。" +
+        '<br><span class="en">On the <strong>post-tax</strong> amount the tip would be ' +
+        fmt(r.tipPostTax) + " — " + fmt(r.diff) +
+        " more. The local norm is pre-tax, which is what the total above uses.</span>";
+    } else {
+      note.innerHTML =
+        "入帳單金額就會即時計到。本地慣例：小費以稅前金額計。" +
+        '<br><span class="en">Enter a bill amount to calculate. Local norm: tip on the pre-tax subtotal.</span>';
+    }
+  }
+
+  function syncPresets() {
+    presetBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.dataset.tip) === state.tipPct ? "true" : "false");
+    });
+    pctValEl.textContent = fmtPct(state.tipPct);
+  }
+
+  function setTax(includes) {
+    state.includesTax = includes;
+    taxInBtn.setAttribute("aria-pressed", includes ? "true" : "false");
+    taxOutBtn.setAttribute("aria-pressed", includes ? "false" : "true");
+    render();
+  }
+  taxInBtn.addEventListener("click", function () { setTax(true); });
+  taxOutBtn.addEventListener("click", function () { setTax(false); });
+
+  presetBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.tipPct = Number(b.dataset.tip);
+      sliderEl.value = state.tipPct;
+      syncPresets();
+      render();
+    });
+  });
+
+  sliderEl.addEventListener("input", function () {
+    state.tipPct = parseFloat(sliderEl.value) || 0;
+    syncPresets();
+    render();
+  });
+
+  document.getElementById("minus").addEventListener("click", function () {
+    if (state.people > 1) { state.people -= 1; }
+    peopleValEl.textContent = state.people;
+    render();
+  });
+  document.getElementById("plus").addEventListener("click", function () {
+    if (state.people < 50) { state.people += 1; }
+    peopleValEl.textContent = state.people;
+    render();
+  });
+
+  amountEl.addEventListener("input", render);
+  roundEl.addEventListener("change", render);
+
+  syncPresets();
+  render();
+})();
+</script>
+</body>
+</html>

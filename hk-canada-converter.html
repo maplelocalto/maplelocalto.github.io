@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>港加生活換算器 HK–Canada Life Converter | Maple Local TO</title>
+<meta name="description" content="免費港加生活換算器：加幣↔港幣、°C↔°F 溫度、kg↔lb 重量、cm↔吋/呎吋身高、鞋碼對照，同多倫多／香港即時時鐘。Free HK–Canada converter for Hong Kong newcomers in Toronto: CAD↔HKD, temperature, weight, height, shoe sizes and live Toronto/Hong Kong clocks.">
+<meta name="theme-color" content="#C0392B">
+<style>
+  :root{
+    --cream:#FFF8EC;
+    --red:#C0392B;
+    --red-dark:#96281B;
+    --ink:#2B2118;
+    --muted:#7A6A5E;
+    --card:#FFFFFF;
+    --line:#F0DFC8;
+    --soft:#FFF1DC;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  header{
+    background:var(--red);
+    color:#fff;
+    text-align:center;
+    padding:34px 20px 28px;
+  }
+  header .leaf{font-size:2.2rem;line-height:1}
+  header h1{margin:.35em 0 .15em;font-size:clamp(1.55rem,6vw,2.3rem);letter-spacing:.02em}
+  header p{margin:0;opacity:.94;font-size:.98rem}
+  header .en{display:block;font-size:.86em;opacity:.88;margin-top:2px}
+  main{max-width:760px;margin:0 auto;padding:18px 14px 8px}
+  section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    margin:0 0 16px;
+    box-shadow:0 3px 14px rgba(150,90,40,.07);
+  }
+  h2{margin:0 0 4px;font-size:1.22rem;color:var(--red-dark)}
+  h2 .en{font-size:.78em;color:var(--muted);font-weight:600}
+  .sub{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+  .row{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .field{flex:1 1 120px;min-width:0}
+  label{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px}
+  label .en{color:var(--muted);font-weight:600;font-size:.92em}
+  input,select{
+    width:100%;
+    font:inherit;
+    font-size:1.15rem;
+    padding:11px 12px;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    background:var(--cream);
+    color:var(--ink);
+    outline:none;
+  }
+  input:focus,select:focus{border-color:var(--red);background:#fff}
+  .swap{
+    flex:0 0 auto;
+    font-size:1.3rem;color:var(--red);font-weight:700;
+    padding-bottom:10px;
+  }
+  .note{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+  .hint{
+    margin-top:14px;
+    background:var(--soft);
+    border-left:4px solid var(--red);
+    border-radius:10px;
+    padding:11px 14px;
+    font-size:.95rem;
+  }
+  .hint .en{display:block;color:var(--muted);font-size:.88em;margin-top:2px}
+  .rate-row{margin-top:14px;max-width:320px}
+  .rate-row input{font-size:1rem;padding:8px 11px}
+  .subgrid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:560px){.subgrid{grid-template-columns:1fr 1fr}}
+  .subgrid h3{margin:0 0 10px;font-size:1rem}
+  .subgrid h3 .en{color:var(--muted);font-size:.82em;font-weight:600}
+  .ftin{display:flex;gap:8px}
+  .ftin .field{flex:1}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:420px}
+  th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+  th{background:var(--soft);color:var(--red-dark);font-size:.85rem}
+  tbody tr{transition:background .15s}
+  tbody tr.highlight{background:#FDEBD0;font-weight:700;outline:2px solid var(--red);outline-offset:-2px}
+  .clocks{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:560px){.clocks{grid-template-columns:1fr 1fr}}
+  .clock{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    text-align:center;
+  }
+  .clock .city{font-weight:800;font-size:1.05rem}
+  .clock .city .en{color:var(--muted);font-size:.85em;font-weight:600}
+  .clock .time{
+    font-size:clamp(1.7rem,7vw,2.3rem);
+    font-weight:800;color:var(--red-dark);
+    font-variant-numeric:tabular-nums;
+    margin:4px 0 2px;letter-spacing:.01em;
+  }
+  .clock .date{color:var(--muted);font-size:.9rem}
+  footer{
+    max-width:760px;margin:0 auto;
+    padding:10px 18px 40px;
+    text-align:center;color:var(--muted);font-size:.92rem;
+  }
+  .cta{
+    background:var(--red);color:#fff;border-radius:var(--radius);
+    padding:22px 18px;margin:6px 0 18px;
+  }
+  .cta p{margin:0 0 6px;color:#fff}
+  .cta .en{opacity:.9;font-size:.9em}
+  .cta a.btn{
+    display:inline-block;margin-top:10px;
+    background:#fff;color:var(--red-dark);
+    font-weight:800;text-decoration:none;
+    padding:12px 22px;border-radius:999px;
+  }
+  .cta a.btn:active{transform:scale(.98)}
+  footer a{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="leaf" aria-hidden="true">🍁</div>
+  <h1>港加生活換算器</h1>
+  <p>畀啱啱嚟到多倫多嘅香港朋友，一頁搞掂日常換算
+    <span class="en">HK–Canada Life Converter — everyday conversions for Hong Kong newcomers in Toronto</span>
+  </p>
+</header>
+
+<main>
+
+  <!-- 1. Currency -->
+  <section aria-labelledby="h-currency">
+    <h2 id="h-currency">💱 貨幣 <span class="en">Currency · CAD ↔ HKD</span></h2>
+    <p class="sub">入任何一邊，另一邊即時換算。Type on either side — the other updates live.</p>
+    <div class="row">
+      <div class="field">
+        <label for="cad">加幣 <span class="en">CAD $</span></label>
+        <input id="cad" type="number" inputmode="decimal" step="any" min="0" value="100" placeholder="100">
+      </div>
+      <div class="swap" aria-hidden="true">⇄</div>
+      <div class="field">
+        <label for="hkd">港幣 <span class="en">HKD $</span></label>
+        <input id="hkd" type="number" inputmode="decimal" step="any" min="0" placeholder="550">
+      </div>
+    </div>
+    <div class="rate-row">
+      <label for="rate">匯率：1 加幣 = ? 港幣 <span class="en">Rate: 1 CAD = ? HKD</span></label>
+      <input id="rate" type="number" inputmode="decimal" step="any" min="0" value="5.5">
+    </div>
+    <p class="note">⚠️ 匯率會變，請查即時匯率，再改上面個數字。Rates change — check the live rate and update the number above.</p>
+  </section>
+
+  <!-- 2. Temperature -->
+  <section aria-labelledby="h-temp">
+    <h2 id="h-temp">🌡️ 溫度 <span class="en">Temperature · °C ↔ °F</span></h2>
+    <p class="sub">加拿大天氣報告用 °C，美國同焗爐就常用 °F。Canada uses °C; the US and ovens often use °F.</p>
+    <div class="row">
+      <div class="field">
+        <label for="celsius">攝氏 <span class="en">Celsius °C</span></label>
+        <input id="celsius" type="number" inputmode="decimal" step="any" value="0" placeholder="0">
+      </div>
+      <div class="swap" aria-hidden="true">⇄</div>
+      <div class="field">
+        <label for="fahrenheit">華氏 <span class="en">Fahrenheit °F</span></label>
+        <input id="fahrenheit" type="number" inputmode="decimal" step="any" placeholder="32">
+      </div>
+    </div>
+    <div class="hint" id="temp-hint" aria-live="polite"></div>
+  </section>
+
+  <!-- 3. Weight & height -->
+  <section aria-labelledby="h-body">
+    <h2 id="h-body">⚖️ 重量與身高 <span class="en">Weight &amp; Height</span></h2>
+    <p class="sub">買餸、寄包裹、填表都用得着。For groceries, parcels and forms.</p>
+    <div class="subgrid">
+      <div>
+        <h3>重量 <span class="en">Weight · kg ↔ lb</span></h3>
+        <div class="row">
+          <div class="field">
+            <label for="kg">公斤 <span class="en">kg</span></label>
+            <input id="kg" type="number" inputmode="decimal" step="any" min="0" value="60" placeholder="60">
+          </div>
+          <div class="swap" aria-hidden="true">⇄</div>
+          <div class="field">
+            <label for="lb">磅 <span class="en">lb</span></label>
+            <input id="lb" type="number" inputmode="decimal" step="any" min="0" placeholder="132">
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>身高／長度 <span class="en">Height / Length</span></h3>
+        <div class="field" style="margin-bottom:10px">
+          <label for="cm">厘米 <span class="en">cm</span></label>
+          <input id="cm" type="number" inputmode="decimal" step="any" min="0" value="170" placeholder="170">
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label for="inches">總吋數 <span class="en">Total inches</span></label>
+          <input id="inches" type="number" inputmode="decimal" step="any" min="0" placeholder="66.9">
+        </div>
+        <div class="ftin">
+          <div class="field">
+            <label for="feet">呎 <span class="en">Feet</span></label>
+            <input id="feet" type="number" inputmode="numeric" step="1" min="0" placeholder="5">
+          </div>
+          <div class="field">
+            <label for="feet-inches">吋 <span class="en">Inches</span></label>
+            <input id="feet-inches" type="number" inputmode="decimal" step="any" min="0" max="11.99" placeholder="7">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Shoe sizes -->
+  <section aria-labelledby="h-shoe">
+    <h2 id="h-shoe">👟 鞋碼對照 <span class="en">Shoe Sizes</span></h2>
+    <p class="sub">揀你平時着嘅香港／歐洲碼，即刻highlight嗰行。Pick your usual HK/EU size to highlight its row.</p>
+    <div class="field" style="max-width:280px">
+      <label for="shoe-select">我嘅香港／歐洲碼 <span class="en">My HK/EU size</span></label>
+      <select id="shoe-select">
+        <option value="">— 揀碼數 Select —</option>
+        <option value="35">35</option>
+        <option value="36">36</option>
+        <option value="37">37</option>
+        <option value="38">38</option>
+        <option value="39">39</option>
+        <option value="40">40</option>
+        <option value="41">41</option>
+        <option value="42" selected>42</option>
+        <option value="43">43</option>
+        <option value="44">44</option>
+        <option value="45">45</option>
+        <option value="46">46</option>
+        <option value="47">47</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="shoe-table">
+        <thead>
+          <tr>
+            <th>香港／歐洲碼<br>HK / EU</th>
+            <th>美國男裝<br>US Men</th>
+            <th>美國女裝<br>US Women</th>
+            <th>腳長約<br>Foot ≈ cm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-eu="35"><td>35</td><td>3.5</td><td>5</td><td>22.5</td></tr>
+          <tr data-eu="36"><td>36</td><td>4</td><td>6</td><td>23.0</td></tr>
+          <tr data-eu="37"><td>37</td><td>5</td><td>6.5</td><td>23.5</td></tr>
+          <tr data-eu="38"><td>38</td><td>5.5–6</td><td>7.5</td><td>24.0</td></tr>
+          <tr data-eu="39"><td>39</td><td>6.5</td><td>8.5</td><td>24.5</td></tr>
+          <tr data-eu="40"><td>40</td><td>7.5</td><td>9</td><td>25.0</td></tr>
+          <tr data-eu="41"><td>41</td><td>8</td><td>10</td><td>25.7</td></tr>
+          <tr data-eu="42"><td>42</td><td>8.5–9</td><td>10.5</td><td>26.5</td></tr>
+          <tr data-eu="43"><td>43</td><td>9.5–10</td><td>11</td><td>27.0</td></tr>
+          <tr data-eu="44"><td>44</td><td>10.5</td><td>12</td><td>27.8</td></tr>
+          <tr data-eu="45"><td>45</td><td>11.5</td><td>—</td><td>28.5</td></tr>
+          <tr data-eu="46"><td>46</td><td>12</td><td>—</td><td>29.0</td></tr>
+          <tr data-eu="47"><td>47</td><td>13</td><td>—</td><td>30.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">唔同品牌碼數會有出入，買之前最好試着或者睇品牌自己嘅尺碼表。Sizes vary by brand — try on, or check the brand's own chart before buying.</p>
+  </section>
+
+  <!-- 5. Live clocks -->
+  <section aria-labelledby="h-clocks">
+    <h2 id="h-clocks">🕐 即時時鐘 <span class="en">Live Clocks</span></h2>
+    <p class="sub">打電話返香港之前，望一望嗰邊幾點。Check the time back home before you call.</p>
+    <div class="clocks">
+      <div class="clock">
+        <div class="city">🇨🇦 多倫多 <span class="en">Toronto</span></div>
+        <div class="time" id="toronto-time">--:--:--</div>
+        <div class="date" id="toronto-date"></div>
+      </div>
+      <div class="clock">
+        <div class="city">🇭🇰 香港 <span class="en">Hong Kong</span></div>
+        <div class="time" id="hk-time">--:--:--</div>
+        <div class="date" id="hk-date"></div>
+      </div>
+    </div>
+    <div class="hint" id="tz-diff" aria-live="polite"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="cta">
+    <p><strong>啱啱到埗，唔知由邊度開始？</strong></p>
+    <p class="en">Just landed and not sure where to start? Grab our bilingual newcomer checklist and small-business content packs.</p>
+    <p>Maple Local TO 嘅雙語新移民清單同實用內容包，幫你快啲安頓落嚟。</p>
+    <a class="btn" href="https://mapleleaf70.gumroad.com" target="_blank" rel="noopener">去 Gumroad 睇睇 → Visit our Gumroad</a>
+  </div>
+  <p>🍁 <strong>Maple Local TO</strong> — 香港人雙語內容團隊，服務多倫多同香港小店。<br>
+  A Hong Konger bilingual content team serving small shops in Toronto &amp; Hong Kong.</p>
+  <p>呢頁免費使用，唔使登入，冇追蹤，離線都開到。<br>
+  Free to use · No sign-up · No tracking · Works offline</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  function $(id){ return document.getElementById(id); }
+  function num(el){
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : null;
+  }
+  // Round to at most 2 decimals, dropping trailing zeros.
+  function fmt(n){
+    if (!isFinite(n)) return "";
+    return String(Math.round(n * 100) / 100);
+  }
+  function fmt1(n){
+    if (!isFinite(n)) return "";
+    return String(Math.round(n * 10) / 10);
+  }
+
+  /* ---------- 1. Currency CAD <-> HKD ---------- */
+  var cad = $("cad"), hkd = $("hkd"), rate = $("rate");
+  function rateVal(){
+    var r = num(rate);
+    return (r !== null && r > 0) ? r : null;
+  }
+  function cadToHkd(){
+    var c = num(cad), r = rateVal();
+    hkd.value = (c === null || r === null) ? "" : fmt(c * r);
+  }
+  function hkdToCad(){
+    var h = num(hkd), r = rateVal();
+    cad.value = (h === null || r === null) ? "" : fmt(h / r);
+  }
+  cad.addEventListener("input", cadToHkd);
+  hkd.addEventListener("input", hkdToCad);
+  rate.addEventListener("input", cadToHkd);
+  cadToHkd();
+
+  /* ---------- 2. Temperature C <-> F ---------- */
+  var celsius = $("celsius"), fahrenheit = $("fahrenheit"), tempHint = $("temp-hint");
+  function wearHint(c){
+    if (c === null) return "";
+    var zh, en;
+    if (c < -15){ zh = "🥶 極寒！厚羽絨、帽、手套、頸巾全副武裝，唔好喺戶外停留太耐。"; en = "Extreme cold — heavy parka, hat, gloves and scarf; limit time outdoors."; }
+    else if (c < -5){ zh = "🧥 好凍，要着厚羽絨加保暖內衣，記得戴帽同手套。"; en = "Very cold — winter parka over thermal layers, plus hat and gloves."; }
+    else if (c < 2){ zh = "🧣 凍，接近冰點。大褸加頸巾，路面可能結冰，小心跣腳。"; en = "Cold, near freezing — warm coat and scarf; watch for icy sidewalks."; }
+    else if (c < 10){ zh = "🍂 涼涼哋，薄褸或者毛衣加外套就夠。"; en = "Chilly — a light jacket or sweater with a coat works."; }
+    else if (c < 18){ zh = "😊 舒服！長袖衫加薄外套啱啱好。"; en = "Comfortable — long sleeves with a light layer."; }
+    else if (c < 26){ zh = "☀️ 溫暖，短袖 T 恤就得，夜晚可能要加件薄衫。"; en = "Warm — a T-shirt is fine; bring a light layer for the evening."; }
+    else if (c < 32){ zh = "🌞 熱！短袖短褲，記得飲水同防曬。"; en = "Hot — shorts and a T-shirt; stay hydrated and use sunscreen."; }
+    else { zh = "🔥 酷熱警告級別，盡量留喺有冷氣嘅地方，多飲水。"; en = "Heat-warning territory — stay in air conditioning and drink plenty of water."; }
+    return zh + '<span class="en">' + en + "</span>";
+  }
+  function cToF(){
+    var c = num(celsius);
+    fahrenheit.value = (c === null) ? "" : fmt1(c * 9 / 5 + 32);
+    tempHint.innerHTML = wearHint(c);
+  }
+  function fToC(){
+    var f = num(fahrenheit);
+    var c = (f === null) ? null : (f - 32) * 5 / 9;
+    celsius.value = (c === null) ? "" : fmt1(c);
+    tempHint.innerHTML = wearHint(c);
+  }
+  celsius.addEventListener("input", cToF);
+  fahrenheit.addEventListener("input", fToC);
+  cToF();
+
+  /* ---------- 3a. Weight kg <-> lb ---------- */
+  var kg = $("kg"), lb = $("lb");
+  var LB_PER_KG = 2.2046226218;
+  kg.addEventListener("input", function(){
+    var v = num(kg);
+    lb.value = (v === null) ? "" : fmt(v * LB_PER_KG);
+  });
+  lb.addEventListener("input", function(){
+    var v = num(lb);
+    kg.value = (v === null) ? "" : fmt(v / LB_PER_KG);
+  });
+  lb.value = fmt(num(kg) * LB_PER_KG);
+
+  /* ---------- 3b. Height cm <-> inches <-> feet+inches ---------- */
+  var cm = $("cm"), inches = $("inches"), feet = $("feet"), feetInches = $("feet-inches");
+  var CM_PER_INCH = 2.54;
+  function setFromTotalInches(total){
+    if (total === null || total < 0){
+      cm.value = ""; inches.value = ""; feet.value = ""; feetInches.value = "";
+      return;
+    }
+    cm.value = fmt1(total * CM_PER_INCH);
+    inches.value = fmt1(total);
+    var f = Math.floor(total / 12);
+    feet.value = String(f);
+    feetInches.value = fmt1(total - f * 12);
+  }
+  cm.addEventListener("input", function(){
+    var v = num(cm);
+    if (v === null){ inches.value = ""; feet.value = ""; feetInches.value = ""; return; }
+    var total = v / CM_PER_INCH;
+    inches.value = fmt1(total);
+    var f = Math.floor(total / 12);
+    feet.value = String(f);
+    feetInches.value = fmt1(total - f * 12);
+  });
+  inches.addEventListener("input", function(){
+    var v = num(inches);
+    if (v === null){ cm.value = ""; feet.value = ""; feetInches.value = ""; return; }
+    cm.value = fmt1(v * CM_PER_INCH);
+    var f = Math.floor(v / 12);
+    feet.value = String(f);
+    feetInches.value = fmt1(v - f * 12);
+  });
+  function feetInchesChanged(){
+    var f = num(feet), i = num(feetInches);
+    if (f === null && i === null){ cm.value = ""; inches.value = ""; return; }
+    var total = (f || 0) * 12 + (i || 0);
+    cm.value = fmt1(total * CM_PER_INCH);
+    inches.value = fmt1(total);
+  }
+  feet.addEventListener("input", feetInchesChanged);
+  feetInches.addEventListener("input", feetInchesChanged);
+  setFromTotalInches(num(cm) / CM_PER_INCH);
+
+  /* ---------- 4. Shoe size highlight ---------- */
+  var shoeSelect = $("shoe-select");
+  var shoeRows = document.querySelectorAll("#shoe-table tbody tr");
+  function highlightShoe(){
+    var v = shoeSelect.value;
+    for (var i = 0; i < shoeRows.length; i++){
+      if (v && shoeRows[i].getAttribute("data-eu") === v){
+        shoeRows[i].classList.add("highlight");
+      } else {
+        shoeRows[i].classList.remove("highlight");
+      }
+    }
+  }
+  shoeSelect.addEventListener("change", highlightShoe);
+  highlightShoe();
+
+  /* ---------- 5. Live clocks ---------- */
+  var torontoTime = $("toronto-time"), torontoDate = $("toronto-date");
+  var hkTime = $("hk-time"), hkDate = $("hk-date"), tzDiff = $("tz-diff");
+
+  function timeFmt(tz){
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+    });
+  }
+  function dateFmt(tz){
+    return new Intl.DateTimeFormat("zh-Hant", {
+      timeZone: tz, year: "numeric", month: "long", day: "numeric", weekday: "long"
+    });
+  }
+  var torontoTimeFmt = timeFmt("America/Toronto");
+  var hkTimeFmt = timeFmt("Asia/Hong_Kong");
+  var torontoDateFmt = dateFmt("America/Toronto");
+  var hkDateFmt = dateFmt("Asia/Hong_Kong");
+
+  // UTC offset (hours) of a time zone at a given moment, via Intl parts.
+  function offsetHours(tz, date){
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hour12: false,
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).formatToParts(date);
+    var p = {};
+    for (var i = 0; i < parts.length; i++) p[parts[i].type] = parts[i].value;
+    var asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+    return (asUTC - date.getTime()) / 3600000;
+  }
+
+  function updateClocks(){
+    var now = new Date();
+    torontoTime.textContent = torontoTimeFmt.format(now);
+    hkTime.textContent = hkTimeFmt.format(now);
+    torontoDate.textContent = torontoDateFmt.format(now);
+    hkDate.textContent = hkDateFmt.format(now);
+
+    var diff = Math.round(offsetHours("Asia/Hong_Kong", now) - offsetHours("America/Toronto", now));
+    var dstNoteZh = (diff === 12)
+      ? "多倫多而家行緊夏令時間，所以相差 12 小時；冬天會變返 13 小時。"
+      : "多倫多而家行緊冬令時間，所以相差 13 小時；夏天會變返 12 小時。";
+    var dstNoteEn = (diff === 12)
+      ? "Toronto is on daylight saving time now (12 hours apart); in winter it becomes 13."
+      : "Toronto is on standard time now (13 hours apart); in summer it becomes 12.";
+    tzDiff.innerHTML =
+      "香港比多倫多快 <strong>" + diff + " 小時</strong>。" + dstNoteZh +
+      '<span class="en">Hong Kong is <strong>' + diff + " hours</strong> ahead of Toronto. " + dstNoteEn + "</span>";
+  }
+  updateClocks();
+  setInterval(updateClocks, 1000);
+})();
+</script>
+</body>
+</html>
