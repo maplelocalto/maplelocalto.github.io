@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日雙語 Caption | Daily Bilingual Caption — Maple Local TO</title>
+<meta name="description" content="每日一條免費雙語 IG caption，餐廳、咖啡店、烘焙、髮型、美甲、寵物美容、補習、零售輪住嚟，一撳複製即貼。One free bilingual Chinese–English Instagram caption every day for small businesses — copy and post.">
+<meta name="theme-color" content="#C0392B">
+<style>
+:root{--cream:#FFF8EC;--cream-dark:#F7EBD3;--red:#C0392B;--red-dark:#96281B;--ink:#2B2118;--muted:#7A6A58;--card:#fff;--border:#EADFC8;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding:0 16px 40px}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;padding:32px 8px 8px}
+.leaf{font-size:44px;line-height:1}
+h1{font-size:28px;line-height:1.25;margin:10px 0 4px;color:var(--red-dark)}
+h1 .en{display:block;font-size:18px;font-weight:600;color:var(--ink);margin-top:2px}
+.tagline{color:var(--muted);font-size:15px;margin-top:8px}
+.badge{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:var(--cream-dark);color:var(--red-dark);font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 18px;margin-top:20px;box-shadow:0 2px 10px rgba(150,90,40,.07)}
+.date{color:var(--muted);font-size:14px;text-align:center}
+.ind{text-align:center;font-weight:800;color:var(--red);font-size:17px;margin:6px 0 16px}
+.zh{font-size:19px;line-height:1.65;white-space:pre-line}
+.en-t{font-size:16px;line-height:1.6;color:#4A3B2C;margin-top:14px;white-space:pre-line}
+.tags{color:#2E6DA4;font-size:14.5px;margin-top:14px;line-height:1.7;word-break:break-word}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{appearance:none;border:none;cursor:pointer;font-family:inherit;min-height:52px;border-radius:14px;background:var(--red);color:#fff;font-size:16px;font-weight:800;padding:12px}
+.btn:active{transform:scale(.99)}
+.btn.sub{background:var(--cream);color:var(--red-dark);border:1.5px solid var(--red);font-weight:700;font-size:15px}
+.btn.wide{grid-column:1/-1}
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pv{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.pv h3{font-size:14px;color:var(--muted);margin-bottom:6px}
+.pv .pi{font-weight:700;color:var(--red-dark);font-size:15px}
+.pv p{font-size:14px;color:#4A3B2C;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cta{margin-top:24px;background:var(--red);color:#fff;border-radius:var(--radius);padding:22px 18px;text-align:center}
+.cta p{font-size:16px}
+.cta a{display:inline-block;margin-top:12px;background:#fff;color:var(--red-dark);font-weight:800;text-decoration:none;padding:13px 22px;border-radius:12px;font-size:16px}
+.note{color:var(--muted);font-size:13.5px;text-align:center;margin-top:16px}
+footer{text-align:center;margin-top:28px;color:#999;font-size:13px}
+footer a{color:var(--red-dark)}
+@media(max-width:420px){.preview{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="leaf">🍁</div>
+<h1>每日雙語 Caption<span class="en">Daily Bilingual Caption</span></h1>
+<p class="tagline">每日一條現成中英 IG caption，八個行業輪住嚟，一撳複製貼上就得。<br>One ready-to-post Chinese–English caption every day.</p>
+<span class="badge">免費 · Free · 每日更新 Daily</span>
+</header>
+
+<div class="card">
+<p class="date" id="dateLine"></p>
+<p class="ind" id="industryLine"></p>
+<p class="zh" id="zhText"></p>
+<p class="en-t" id="enText"></p>
+<p class="tags" id="tagText"></p>
+<div class="btns">
+<button class="btn wide" id="copyFull">複製全文 Copy Full Caption</button>
+<button class="btn sub" id="copyZh">只複製中文</button>
+<button class="btn sub" id="copyEn">English Only</button>
+<button class="btn sub wide" id="copyTags">複製 Hashtags</button>
+</div>
+</div>
+
+<div class="preview">
+<div class="pv"><h3>昨日 Yesterday</h3><p class="pi" id="yInd"></p><p id="yText"></p></div>
+<div class="pv"><h3>明日預告 Tomorrow</h3><p class="pi" id="tInd"></p><p id="tText"></p></div>
+</div>
+
+<div class="cta">
+<p>鍾意呢條？想要成套 30 條雙語 caption 連顧客回覆模板？<br>Want the full set of 30 bilingual captions + customer reply templates?</p>
+<a href="https://mapleleaf70.gumroad.com/l/bupuzl">睇下雙語小店內容包 →</a>
+</div>
+
+<p class="note">小貼士：貼上之前改返你間舖嘅菜式、服務同地點，效果更好。Tip: swap in your own dishes, services and location before posting.</p>
+<footer>© Maple Local TO · <a href="index.html">更多免費工具 More free tools</a><br>No tracking · 唔收集個人資料</footer>
+</div>
+
+<script>
+"use strict";
+var INDUSTRIES=[
+["餐廳 Restaurant","🍽️"],["咖啡店 Café","☕"],["烘焙 Bakery","🧁"],["髮型屋 Salon","💇"],
+["美甲 Nail Studio","💅"],["寵物美容 Pet Grooming","🐾"],["補習 Tutoring","📚"],["零售小店 Retail","🛍️"]
+];
+/* 64 original captions: 8 industries x 8. [Chinese, English, hashtags] */
+var BANK=[
+/* Restaurant */
+["熱辣辣出爐，香氣已經飄到門口啦 🔥 今日招牌菜限量供應，賣晒就冇，肚餓嘅朋友唔好等！","Fresh out of the kitchen and already turning heads 🔥 Our signature dish is limited today — come hungry, leave happy!","#TorontoEats #GTAFoodie #多倫多美食 #SupportLocal #SmallBusinessTO"],
+["多謝每一位專程嚟支持嘅客人 🙏 你哋嘅笑容就係我哋每日開爐嘅動力。","Thank you to everyone who stops by to support us 🙏 Your smiles are why we fire up the kitchen every day.","#ThankYou #Grateful #多倫多小店 #TorontoFood #CommunityLove"],
+["週末家庭聚餐諗唔到去邊？大枱、熱菜、唔使洗碗，交俾我哋啦 👨‍👩‍👧‍👦 歡迎訂座！","Family dinner this weekend? Big table, hot dishes, zero dishes to wash — leave it to us 👨‍👩‍👧‍👦 Reservations welcome!","#FamilyDinner #WeekendEats #多倫多餐廳 #TorontoEats #BookNow"],
+["落雨天最啱一碗熱湯麵 🍜 暖胃又暖心，今日全日供應，嚟避下雨啦。","Rainy days call for a hot bowl of noodle soup 🍜 Warm, comforting, and served all day — come in out of the rain.","#ComfortFood #NoodleSoup #多倫多美食 #RainyDayEats #GTAFoodie"],
+["新菜式登場 ✨ 我哋試咗好多次先敢推出，嚟做第一批試食嘅客人，話我哋知好唔好食！","New dish alert ✨ We tested it again and again before launching — be among the first to try it and tell us what you think!","#NewMenu #ChefSpecial #多倫多新菜 #TorontoFoodie #MustTry"],
+["午市套餐抵食到笑 😋 主菜加飲品，一個價錢搞掂，打工仔恩物，12點至3點供應。","Lunch combo that won't break the bank 😋 Main plus a drink for one easy price, served 12–3pm. Your wallet says thanks.","#LunchDeal #TorontoLunch #午市套餐 #ValueEats #SupportLocal"],
+["外賣自取一樣熱辣辣 🥡 打電話落單，嚟到即刻拎走，唔使等。屋企開餐都咁滋味！","Takeout that travels well 🥡 Call ahead and pick up with no waiting — restaurant flavour, sofa comfort.","#Takeout #TorontoTakeout #外賣 #DinnerAtHome #GTAEats"],
+["師傅話：好食材唔使花巧，新鮮就係最好嘅調味 🥬 每朝入貨，賣完即止。","Our chef says: great ingredients need no tricks — freshness is the best seasoning 🥬 Sourced every morning, while supplies last.","#FreshIngredients #ChefLife #新鮮食材 #TorontoEats #FarmToTable"],
+/* Café */
+["第一杯咖啡，係俾自己嘅小小獎勵 ☕ 今日用邊款豆？嚟同我哋傾下你嘅口味。","That first coffee is a little reward to yourself ☕ Which beans today? Come tell us how you like it.","#CoffeeLovers #TorontoCafe #咖啡日常 #CafeTO #MorningCoffee"],
+["窗邊位、熱拿鐵、一本好書 📖 呢度就係你嘅慢活角落，唔使趕。","Window seat, hot latte, good book 📖 This is your slow-down corner — no rush here.","#SlowLiving #CafeVibes #多倫多咖啡店 #TorontoCoffee #CozyCorner"],
+["新出季節限定飲品 🍂 影相打卡一流，味道仲正，趁未落架快啲試！","Seasonal special just dropped 🍂 Camera-ready and genuinely delicious — try it before it's gone!","#SeasonalDrink #CafeSpecial #季節限定 #TorontoCafe #InstaWorthy"],
+["返工前充充電 ⚡ 特濃咖啡加新鮮三文治，五分鐘搞掂，精神晒。","Fuel up before work ⚡ Espresso plus a fresh sandwich, ready in five minutes. Monday, handled.","#CoffeeRun #BreakfastTO #返工日常 #TorontoCoffee #GrabAndGo"],
+["我哋嘅拉花師傅今日狀態大勇 🦢 嚟睇下你杯咖啡會變出咩圖案！","Our barista is on fire today 🦢 Come see what latte art lands in your cup!","#LatteArt #BaristaLife #拉花 #TorontoCafe #CoffeeArt"],
+["下午茶時間到 🍰 蛋糕配茶，煩惱減半。約埋朋友嚟傾下計啦。","Afternoon tea o'clock 🍰 Cake plus tea equals half the worries. Bring a friend and catch up.","#AfternoonTea #TeaTime #下午茶 #TorontoEats #CafeDate"],
+["自家烘焙豆新鮮到貨 🫘 想喺屋企都沖到好咖啡？買包豆返去，我哋教你點沖。","Fresh house-roasted beans just landed 🫘 Want café-quality coffee at home? Grab a bag and we'll share our brew tips.","#CoffeeBeans #HomeBrewing #咖啡豆 #TorontoCoffee #RoastedFresh"],
+["多謝你哋將呢度變成社區嘅一部分 🏡 熟客嘅口味，我哋記得晒。","Thank you for making this place part of the neighbourhood 🏡 We remember our regulars' orders by heart.","#CommunityCafe #Regulars #社區小店 #TorontoCafe #ThankYou"],
+/* Bakery */
+["麵包出爐嘅香味，係全日最幸福嘅味道 🍞 朝早新鮮出爐，趁熱買啦！","Nothing beats the smell of fresh bread 🍞 Baked this morning — grab a loaf while it's warm!","#FreshBread #TorontoBakery #新鮮麵包 #BakedToday #SupportLocal"],
+["生日蛋糕訂製服務 🎂 講低你想要嘅款式同口味，我哋幫你實現。記得提早預訂呀！","Custom birthday cakes 🎂 Tell us your dream design and flavour — we'll make it real. Please order ahead!","#CustomCake #BirthdayCake #生日蛋糕 #TorontoBakery #CakeOrder"],
+["菠蘿包定雞尾包？小朋友先做選擇，大人全部都要 😋","Pineapple bun or cocktail bun? Kids choose — adults take both 😋","#HongKongBakery #PineappleBun #菠蘿包 #TorontoEats #BakeryLife"],
+["今日甜品櫃又滿晒 🍓 每款都係師傅親手整，賣晒就等聽日啦。","The dessert case is fully loaded today 🍓 Everything handmade by our baker — when it's gone, it's gone.","#DessertLovers #Handmade #甜品控 #TorontoBakery #SweetTooth"],
+["全麥、酸種、無麩質，總有一款啱你 🌾 健康都可以好好食。","Whole wheat, sourdough, gluten-free — there's a loaf for everyone 🌾 Healthy can be delicious.","#Sourdough #HealthyEating #健康麵包 #TorontoBakery #FreshLoaf"],
+["蛋撻新鮮出爐，酥皮脆到掉渣 🥧 一打帶返屋企，屋企人實開心。","Egg tarts fresh from the oven, flaky enough to make a mess 🥧 Take a dozen home and be the family hero.","#EggTart #HongKongStyle #蛋撻 #TorontoEats #BakeryFresh"],
+["週末限定款式登場 ✨ 平日買唔到㗎，星期六日先有，唔好錯過！","Weekend-only special ✨ You can't get this on weekdays — Saturday and Sunday only, don't miss out!","#WeekendSpecial #LimitedEdition #週末限定 #TorontoBakery #MustTry"],
+["用心整嘅麵包，食得出分別 ❤️ 冇添加、冇捷徑，只有時間同耐心。","You can taste the difference care makes ❤️ No shortcuts, no additives — just time and patience.","#BakedWithLove #ArtisanBakery #用心製作 #TorontoBakery #QualityFirst"],
+/* Salon */
+["新髮型，新心情 💇‍♀️ 換個造型迎接新一季，預約開放中，DM 我哋啦！","New hair, new mood 💇‍♀️ Refresh your look for the season — bookings open, DM us!","#NewHair #TorontoSalon #新髮型 #HairGoals #BookNow"],
+["髮質差唔係你嘅錯，係未遇到啱嘅護理 ✨ 嚟做個免費髮質分析啦。","Bad hair days aren't your fault — you just haven't found the right care ✨ Come in for a free hair consultation.","#HairCare #HealthyHair #護髮 #TorontoHair #SalonLife"],
+["染髮前必睇 🎨 我哋用溫和配方，顏色靚又唔傷髮，安心變靚。","Before you colour 🎨 Gentle formulas, gorgeous colour, healthy hair — beauty without the damage.","#HairColour #Balayage #染髮 #TorontoSalon #HairTransformation"],
+["男士剪髮快靚正 ✂️ 二十分鐘搞掂，返工約會都唔失禮。","Sharp men's cuts in twenty minutes ✂️ Office-ready, date-ready, no fuss.","#MensHaircut #BarberStyle #男士剪髮 #TorontoBarber #FreshCut"],
+["婚禮大日子，頭髮都要靚到發光 👰 提早預約試妝造型，安心做最靚新娘。","Your big day deserves glowing hair 👰 Book a trial styling session early and shine with confidence.","#BridalHair #WeddingReady #新娘造型 #TorontoWedding #HairStylist"],
+["護髮療程做緊優惠 💆‍♀️ 乾旱開叉一次過搞掂，摸落去滑到唔捨得放手。","Hair treatment special on now 💆‍♀️ Dryness and split ends, sorted in one session — silky to the touch.","#HairTreatment #SilkyHair #護髮療程 #TorontoSalon #SelfCare"],
+["多謝客人嘅信任同好評 ⭐ 你哋嘅靚相，就係我哋最好嘅招牌。","Thank you for the trust and kind reviews ⭐ Your gorgeous photos are our best advertisement.","#HappyClients #FiveStars #客人好評 #TorontoSalon #Grateful"],
+["轉季頭皮痕癢？💆 嚟做個深層清潔頭皮護理，舒服到瞓著。","Itchy scalp with the season change? 💆 Try our deep-cleansing scalp treatment — relaxing enough to nap through.","#ScalpCare #HeadSpa #頭皮護理 #TorontoHair #Relax"],
+/* Nail */
+["新款式上架 💅 呢個顏色顯白到犯規，影相仲好上鏡，快啲預約！","New design just dropped 💅 This shade makes hands look instantly brighter — and photographs beautifully. Book now!","#NailArt #TorontoNails #美甲新款 #NailDesign #BookNow"],
+["手繪圖案全人手畫 🎨 你諗得出，我哋畫得出，帶圖嚟訂製啦。","Hand-painted nail art 🎨 If you can imagine it, we can paint it — bring your inspo photo.","#HandPaintedNails #CustomNails #手繪美甲 #NailArtist #TorontoNails"],
+["指甲都要抖下氣 🌿 我哋嘅卸甲同護理溫和唔傷甲，靚得嚟健康。","Your nails deserve a breather 🌿 Gentle removal and care that keeps natural nails healthy and pretty.","#HealthyNails #NailCare #護甲 #TorontoNails #GentleCare"],
+["姊妹美甲日 👯 一齊嚟整甲傾計，仲有雙人優惠，約埋閨蜜啦！","Bestie nail day 👯 Come together, chat, and enjoy our duo deal — tag your nail partner!","#BestieDay #NailDate #姊妹日 #TorontoNails #GirlsDay"],
+["節日限定款式 🎄 聖誕、新年、情人節都有主題設計，應節又搶眼。","Holiday nail collections 🎄 Christmas, Lunar New Year, Valentine's — festive designs for every season.","#HolidayNails #FestiveNails #節日美甲 #TorontoNails #SeasonalStyle"],
+["第一次整甲唔使驚 💖 我哋會慢慢解釋每一步，揀到你鍾意為止。","First manicure? No stress 💖 We'll walk you through every step until you love the result.","#FirstManicure #NailNewbie #新手美甲 #TorontoNails #WeGotYou"],
+["腳甲護理都好重要 🦶 夏天著涼鞋之前，嚟做個完整 pedicure 啦。","Don't forget your toes 🦶 Book a full pedicure before sandal season arrives.","#Pedicure #FootCare #修腳 #TorontoNails #SandalReady"],
+["多謝客人回圖 📸 你哋影得仲靚過我哋，繼續 tag 我哋啦！","Thanks for the gorgeous photos 📸 You shoot our work better than we do — keep tagging us!","#ClientLove #NailInspo #客人回圖 #TorontoNails #ThankYou"],
+/* Pet */
+["沖完涼嘅毛孩香噴噴 🐶 今日邊位小客人最乖？留言估下啦！","Freshly groomed and smelling amazing 🐶 Who was today's best-behaved guest? Guess in the comments!","#DogGrooming #TorontoPets #寵物美容 #FreshAndClean #PetCare"],
+["剪毛造型訂製 ✂️🐩 按品種同毛質設計，剪完靚到唔認得。","Custom grooming styles ✂️🐩 Designed for your pet's breed and coat — prepare for a glow-up.","#PetStyling #DogHaircut #寵物造型 #TorontoDogs #GroomerLife"],
+["貓貓美容專門 🐱 溫柔手法，唔用麻醉，令主子安心享受。","Cat grooming specialists 🐱 Gentle handling, no sedation — just calm, comfy pampering for your cat.","#CatGrooming #貓美容 #TorontoCats #GentleCare #PetSpa"],
+["換毛季節到 🍂 深層梳毛加去底毛，屋企少啲毛，毛孩舒服啲。","Shedding season is here 🍂 De-shedding treatment means less fur at home and a happier pet.","#DeShedding #PetCare #換毛季 #TorontoPets #HealthyCoat"],
+["第一次美容嘅小狗，我哋特別有耐性 🐾 慢慢適應，唔嚇親佢哋。","First groom for your puppy? We take it slow and gentle 🐾 No scares, just good first memories.","#PuppyGroom #FirstGroom #幼犬美容 #TorontoDogs #PatientCare"],
+["指甲、耳仔、牙齒，一次過檢查護理 🦷 健康毛孩由細節開始。","Nails, ears and teeth checked and cared for 🦷 Healthy pets start with the little details.","#PetHealth #NailTrim #寵物護理 #TorontoPets #Wellness"],
+["預約開放中 📅 週末位好快滿，提早幫毛孩留位啦！","Bookings open 📅 Weekend spots fill fast — reserve your pet's pamper session early!","#BookNow #PetGrooming #預約美容 #TorontoPets #PamperYourPet"],
+["多謝主人們嘅信任 ❤️ 你哋嘅毛孩，就係我哋嘅毛孩。","Thank you for trusting us with your fur babies ❤️ Your pets are our pets too.","#PetParents #ThankYou #毛孩家長 #TorontoPets #LoveWhatWeDo"],
+/* Tutoring */
+["數學唔係靠死記，係靠理解 📐 我哋用生活例子，令抽象概念變得簡單。","Math isn't memorization — it's understanding 📐 We use real-life examples to make abstract ideas click.","#MathTutor #TorontoTutoring #數學補習 #STEMKids #LearningFun"],
+["考試季節到 📝 溫習計劃我哋幫你排好，逐科突破，唔使臨急抱佛腳。","Exam season is here 📝 We'll build your study plan subject by subject — no last-minute cramming.","#ExamPrep #StudyTips #考試溫習 #TorontoStudents #Tutoring"],
+["英文寫作進步有方法 ✍️ 由句子到段落，一步步教你寫得清晰有力。","Better English writing is learnable ✍️ From sentences to paragraphs, we teach clear, confident writing.","#EnglishWriting #ESL #英文寫作 #TorontoTutoring #WritingSkills"],
+["小班教學，老師睇到每個學生 👀 唔明即問，唔會俾人遺忘喺角落。","Small classes mean every student is seen 👀 Ask questions anytime — nobody gets left behind.","#SmallClass #PersonalAttention #小班教學 #TorontoEducation #Tutor"],
+["免費試堂開放中 🎓 嚟感受下我哋嘅教學方式，啱先報名，冇壓力。","Free trial class now open 🎓 Experience our teaching first — enrol only if it fits, zero pressure.","#FreeTrial #TrialClass #免費試堂 #TorontoTutoring #BackToSchool"],
+["家長最開心嘅時刻：小朋友主動話想溫書 🌟 興趣，係最好嘅老師。","Every parent's favourite moment: your child asks to study 🌟 Interest is the best teacher.","#LoveLearning #StudentSuccess #學習興趣 #TorontoParents #Education"],
+["新移民小朋友適應新學校 🏫 英文同功課支援，我哋陪佢哋行過適應期。","Newcomer kids adjusting to a new school 🏫 English and homework support to ease the transition.","#NewcomerKids #ESLSupport #新移民小朋友 #TorontoSchools #Tutoring"],
+["成績進步唔係奇蹟，係方法加堅持 📈 多謝學生同家長嘅努力！","Better grades aren't magic — they're method plus consistency 📈 Thank you, students and parents!","#GradeImprovement #HardWorkPays #成績進步 #TorontoTutoring #ProudTeacher"],
+/* Retail */
+["新貨到店 🛍️ 數量唔多，睇啱就唔好等，賣晒未必再返貨！","New arrivals just landed 🛍️ Limited quantities — if you love it, don't wait, restocks aren't guaranteed!","#NewArrivals #TorontoShopping #新貨到店 #ShopLocal #MustHave"],
+["本地小店嘅好處：老闆親自揀貨 👀 每件產品都係我哋真心推介。","The beauty of a local shop: the owner picks everything 👀 Every product is genuinely recommended.","#ShopLocal #SmallBusiness #本地小店 #TorontoRetail #SupportLocal"],
+["送禮諗到頭都大？🎁 話我哋知收禮人喜好，幫你揀到啱心水。","Gift shopping giving you a headache? 🎁 Tell us about them and we'll help you pick the perfect thing.","#GiftIdeas #PerfectGift #送禮推介 #TorontoShopping #GiftGuide"],
+["會員優惠進行中 💳 熟客專享折扣，登記免費，買嘢即刻平啲。","Member perks are on 💳 Free to join, instant savings for our regulars.","#MemberDeals #LoyaltyRewards #會員優惠 #TorontoRetail #SaveMore"],
+["季節限定產品 🍂 過咗呢季就要等下年，鍾意就把握機會。","Seasonal limited edition 🍂 Once the season ends, it's gone until next year — grab yours now.","#LimitedEdition #Seasonal #季節限定 #TorontoShopping #WhileSuppliesLast"],
+["多謝街坊支持 🏡 你哋每一次幫襯，都係支持緊一個本地夢想。","Thank you, neighbours 🏡 Every purchase supports a local dream.","#ThankYou #CommunitySupport #多謝支持 #ShopLocalTO #SmallBusinessLove"],
+["網上落單，店內自取 📦 方便快捷，唔使俾運費，仲可以順便行下。","Order online, pick up in store 📦 Fast, free, and you can browse while you're here.","#PickupInStore #ShopOnline #網上落單 #TorontoRetail #Convenient"],
+["清貨大減價 🔥 精選貨品低至半價，手快有手慢冇！","Clearance sale 🔥 Selected items up to half price — first come, first served!","#Sale #Clearance #大減價 #TorontoShopping #DealAlert"]
+];
+function torontoDayNumber(offset){
+  var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  var y,m,d;
+  parts.forEach(function(p){if(p.type==="year")y=+p.value;if(p.type==="month")m=+p.value;if(p.type==="day")d=+p.value;});
+  return Math.floor(Date.UTC(y,m-1,d)/86400000)+(offset||0);
+}
+function captionForDay(day){
+  var n=((day%64)+64)%64;
+  var industry=n%8, slot=Math.floor(n/8);
+  return {industry:industry,entry:BANK[industry*8+slot]};
+}
+function dateLabel(offset){
+  var d=new Date(Date.now()+(offset||0)*86400000);
+  return new Intl.DateTimeFormat("zh-Hant",{timeZone:"America/Toronto",month:"long",day:"numeric",weekday:"long"}).format(d)
+    +" · "+new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",month:"long",day:"numeric",weekday:"long"}).format(d)
+    +"（多倫多時間 Toronto time）";
+}
+var today=captionForDay(torontoDayNumber(0));
+var yest=captionForDay(torontoDayNumber(-1));
+var tom=captionForDay(torontoDayNumber(1));
+document.getElementById("dateLine").textContent=dateLabel(0);
+document.getElementById("industryLine").textContent=INDUSTRIES[today.industry][1]+" 今日行業 Today's industry："+INDUSTRIES[today.industry][0];
+document.getElementById("zhText").textContent=today.entry[0];
+document.getElementById("enText").textContent=today.entry[1];
+document.getElementById("tagText").textContent=today.entry[2];
+document.getElementById("yInd").textContent=INDUSTRIES[yest.industry][1]+" "+INDUSTRIES[yest.industry][0];
+document.getElementById("yText").textContent=yest.entry[0];
+document.getElementById("tInd").textContent=INDUSTRIES[tom.industry][1]+" "+INDUSTRIES[tom.industry][0];
+document.getElementById("tText").textContent=tom.entry[0];
+function copyText(text,btn,label){
+  function done(){var old=btn.textContent;btn.textContent="已複製 ✓ Copied";setTimeout(function(){btn.textContent=label;},1800);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+  }else{fallback();}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){btn.textContent="複製唔到，請長按文字";setTimeout(function(){btn.textContent=label;},2200);}
+    document.body.removeChild(ta);
+  }
+}
+var full=today.entry[0]+"\n\n"+today.entry[1]+"\n\n"+today.entry[2];
+[["copyFull",full],["copyZh",today.entry[0]],["copyEn",today.entry[1]],["copyTags",today.entry[2]]].forEach(function(pair){
+  var btn=document.getElementById(pair[0]);var label=btn.textContent;
+  btn.addEventListener("click",function(){copyText(pair[1],btn,label);});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>港加匯率天氣 | Toronto–Hong Kong Weather & CAD/HKD Rate — Maple Local TO</title>
+<meta name="description" content="多倫多同香港即時天氣對照、加紙港紙匯率換算、兩地時鐘，一頁睇晒。Toronto and Hong Kong weather side by side, live CAD–HKD exchange rate converter and clocks for Hong Kong newcomers in Canada.">
+<meta name="theme-color" content="#C0392B">
+<style>
+:root{--cream:#FFF8EC;--cream-dark:#F7EBD3;--red:#C0392B;--red-dark:#96281B;--ink:#2B2118;--muted:#7A6A58;--card:#fff;--border:#EADFC8;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding:0 16px 40px}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;padding:32px 8px 8px}
+.leaf{font-size:44px;line-height:1}
+h1{font-size:28px;line-height:1.25;margin:10px 0 4px;color:var(--red-dark)}
+h1 .en{display:block;font-size:17px;font-weight:600;color:var(--ink);margin-top:2px}
+.tagline{color:var(--muted);font-size:15px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.city{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 14px;text-align:center;box-shadow:0 2px 10px rgba(150,90,40,.07)}
+.city h2{font-size:17px;color:var(--red-dark)}
+.clock{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
+.wicon{font-size:44px;line-height:1.2;margin-top:8px}
+.temp{font-size:40px;font-weight:800;line-height:1.1}
+.cond{font-size:15px;font-weight:600}
+.detail{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+.err{color:var(--red-dark);font-size:14px;margin-top:10px}
+.loading{color:var(--muted);font-size:14px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 18px;margin-top:16px;box-shadow:0 2px 10px rgba(150,90,40,.07)}
+.card h2{font-size:19px;color:var(--red-dark);text-align:center}
+.rate-line{text-align:center;font-size:20px;font-weight:800;margin-top:10px}
+.rate-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-top:4px}
+.conv{display:flex;align-items:center;gap:10px;margin-top:18px}
+.conv .box{flex:1}
+.conv label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;text-align:center}
+.conv input{width:100%;padding:13px 10px;font-size:19px;font-family:inherit;text-align:center;border:1.5px solid var(--border);border-radius:12px;background:var(--cream);color:var(--ink);min-height:52px;font-variant-numeric:tabular-nums}
+.conv input:focus{outline:3px solid rgba(192,57,43,.45);outline-offset:2px}
+.swap{appearance:none;border:1.5px solid var(--red);background:var(--cream);color:var(--red-dark);border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;flex:none;margin-top:22px}
+.quick{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.quick button{appearance:none;border:1.5px solid var(--border);background:var(--cream);border-radius:999px;padding:9px 16px;font-size:15px;font-family:inherit;cursor:pointer;min-height:44px;color:var(--ink)}
+.source{color:var(--muted);font-size:12.5px;text-align:center;margin-top:14px;line-height:1.7}
+.refresh{display:block;margin:14px auto 0;appearance:none;border:1.5px solid var(--red);background:var(--cream);color:var(--red-dark);border-radius:12px;padding:11px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;min-height:48px}
+.cta{margin-top:24px;background:var(--red);color:#fff;border-radius:var(--radius);padding:22px 18px;text-align:center}
+.cta a{display:inline-block;margin-top:12px;background:#fff;color:var(--red-dark);font-weight:800;text-decoration:none;padding:13px 22px;border-radius:12px;font-size:16px}
+footer{text-align:center;margin-top:28px;color:#999;font-size:13px}
+footer a{color:var(--red-dark)}
+@media(max-width:420px){.temp{font-size:34px}.grid{gap:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="leaf">🍁</div>
+<h1>港加匯率天氣<span class="en">Toronto–Hong Kong Weather &amp; Exchange Rate</span></h1>
+<p class="tagline">多倫多同香港天氣、匯率、時間，一頁睇晒。<br>Weather, CAD/HKD rate and clocks — both homes at a glance.</p>
+</header>
+
+<div class="grid">
+<div class="city" id="torontoCard">
+<h2>🇨🇦 多倫多 Toronto</h2>
+<p class="clock" id="torontoClock">--:--</p>
+<div id="torontoWeather"><p class="loading">載入天氣中… Loading weather…</p></div>
+</div>
+<div class="city" id="hkCard">
+<h2>🇭🇰 香港 Hong Kong</h2>
+<p class="clock" id="hkClock">--:--</p>
+<div id="hkWeather"><p class="loading">載入天氣中… Loading weather…</p></div>
+</div>
+</div>
+
+<div class="card">
+<h2>💱 加紙 ⇄ 港紙 CAD ⇄ HKD</h2>
+<div id="rateArea"><p class="loading" style="text-align:center">載入匯率中… Loading rate…</p></div>
+<div class="conv">
+<div class="box"><label id="fromLabel" for="fromAmt">CAD 加幣</label><input id="fromAmt" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+<button class="swap" id="swapBtn" aria-label="調換方向 Swap direction">⇄</button>
+<div class="box"><label id="toLabel" for="toAmt">HKD 港幣</label><input id="toAmt" type="number" inputmode="decimal" min="0" step="any"></div>
+</div>
+<div class="quick">
+<button data-amt="50">50</button><button data-amt="100">100</button><button data-amt="500">500</button><button data-amt="1000">1,000</button>
+</div>
+<p class="source" id="sourceLine"></p>
+<button class="refresh" id="refreshBtn">↻ 更新資料 Refresh</button>
+</div>
+
+<div class="cta">
+<p>啱啱嚟到多倫多？SIN、健康卡、銀行、租屋一步步排好晒。<br>New to Toronto? Your first three months, step by step.</p>
+<a href="https://mapleleaf70.gumroad.com/l/svswck">睇下《多倫多新移民安頓清單》→</a>
+</div>
+
+<footer>© Maple Local TO · <a href="index.html">更多免費工具 More free tools</a><br>天氣 Weather: Open-Meteo · 匯率 Rate: ExchangeRate-API / Frankfurter<br>資料只供參考，交易前請核實。For reference only — verify before transacting.</footer>
+</div>
+
+<script>
+"use strict";
+var rate=null, rateSource="", rateTime="", direction="CAD_HKD";
+function fmt(n,d){return n.toLocaleString("en-CA",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function tickClocks(){
+  var now=new Date();
+  document.getElementById("torontoClock").textContent=new Intl.DateTimeFormat("zh-Hant",{timeZone:"America/Toronto",month:"short",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:true}).format(now);
+  document.getElementById("hkClock").textContent=new Intl.DateTimeFormat("zh-Hant",{timeZone:"Asia/Hong_Kong",month:"short",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:true}).format(now);
+}
+tickClocks();setInterval(tickClocks,20000);
+
+var WCODE={0:["☀️","晴天 Clear"],1:["🌤️","大致晴朗 Mainly clear"],2:["⛅","部分多雲 Partly cloudy"],3:["☁️","陰天 Overcast"],
+45:["🌫️","有霧 Fog"],48:["🌫️","霧淞 Rime fog"],51:["🌦️","毛毛雨 Light drizzle"],53:["🌦️","毛毛雨 Drizzle"],55:["🌦️","大毛毛雨 Dense drizzle"],
+56:["🌧️","凍毛毛雨 Freezing drizzle"],57:["🌧️","凍毛毛雨 Freezing drizzle"],61:["🌧️","小雨 Light rain"],63:["🌧️","中雨 Rain"],65:["🌧️","大雨 Heavy rain"],
+66:["🌧️","凍雨 Freezing rain"],67:["🌧️","凍雨 Freezing rain"],71:["🌨️","小雪 Light snow"],73:["🌨️","中雪 Snow"],75:["❄️","大雪 Heavy snow"],77:["🌨️","雪粒 Snow grains"],
+80:["🌦️","陣雨 Showers"],81:["🌧️","陣雨 Showers"],82:["⛈️","暴雨 Violent showers"],85:["🌨️","陣雪 Snow showers"],86:["❄️","大陣雪 Heavy snow showers"],
+95:["⛈️","雷暴 Thunderstorm"],96:["⛈️","雷暴加雹 Thunderstorm with hail"],99:["⛈️","雷暴加雹 Thunderstorm with hail"]};
+function weatherHTML(data){
+  var c=data.current,d=data.daily;
+  var w=WCODE[c.weather_code]||["🌡️","—"];
+  var html='<div class="wicon">'+w[0]+'</div><div class="temp">'+Math.round(c.temperature_2m)+'°C</div>'
+    +'<p class="cond">'+w[1]+'</p>'
+    +'<p class="detail">體感 Feels like '+Math.round(c.apparent_temperature)+'°C<br>'
+    +'今日 Today '+Math.round(d.temperature_2m_min[0])+'° – '+Math.round(d.temperature_2m_max[0])+'°C<br>'
+    +'濕度 Humidity '+Math.round(c.relative_humidity_2m)+'% · 風速 Wind '+Math.round(c.wind_speed_10m)+' km/h';
+  if(d.precipitation_probability_max&&d.precipitation_probability_max[0]!=null){
+    html+='<br>降雨機會 Rain chance '+Math.round(d.precipitation_probability_max[0])+'%';
+  }
+  return html+'</p>';
+}
+function loadWeather(elId,lat,lon){
+  var el=document.getElementById(elId);
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon
+    +"&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m"
+    +"&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1";
+  return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(data){el.innerHTML=weatherHTML(data);})
+    .catch(function(){el.innerHTML='<p class="err">天氣資料暫時攞唔到，請稍後再試。<br>Weather unavailable right now — please try again later.</p>';});
+}
+function convert(fromInput){
+  if(!rate)return;
+  var from=document.getElementById("fromAmt"),to=document.getElementById("toAmt");
+  if(fromInput){
+    var v=parseFloat(from.value);
+    to.value=isNaN(v)?"":(direction==="CAD_HKD"?fmt(v*rate,2).replace(/,/g,""):fmt(v/rate,2).replace(/,/g,""));
+  }else{
+    var w=parseFloat(to.value);
+    from.value=isNaN(w)?"":(direction==="CAD_HKD"?fmt(w/rate,2).replace(/,/g,""):fmt(w*rate,2).replace(/,/g,""));
+  }
+}
+function showRate(){
+  document.getElementById("rateArea").innerHTML=
+    '<p class="rate-line">1 CAD = '+fmt(rate,4)+' HKD</p>'
+    +'<p class="rate-sub">1 HKD = '+fmt(1/rate,4)+' CAD</p>';
+  document.getElementById("sourceLine").textContent="來源 Source: "+rateSource+" · 更新 Updated: "+rateTime;
+  convert(true);
+}
+function loadRate(){
+  return fetch("https://open.er-api.com/v6/latest/CAD")
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(data){
+      if(!data.rates||!data.rates.HKD)throw new Error("no HKD");
+      rate=data.rates.HKD;rateSource="ExchangeRate-API";
+      rateTime=data.time_last_update_utc||new Date().toUTCString();
+      showRate();
+    })
+    .catch(function(){
+      return fetch("https://api.frankfurter.app/latest?from=CAD&to=HKD")
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+        .then(function(data){
+          if(!data.rates||!data.rates.HKD)throw new Error("no HKD");
+          rate=data.rates.HKD;rateSource="Frankfurter (ECB)";
+          rateTime=data.date||new Date().toUTCString();
+          showRate();
+        })
+        .catch(function(){
+          rate=null;
+          document.getElementById("rateArea").innerHTML='<p class="err" style="text-align:center">匯率暫時攞唔到，請稍後再試。<br>Exchange rate unavailable right now — please try again later.</p>';
+          document.getElementById("sourceLine").textContent="";
+        });
+    });
+}
+function loadAll(){
+  loadWeather("torontoWeather",43.65,-79.38);
+  loadWeather("hkWeather",22.32,114.17);
+  loadRate();
+}
+document.getElementById("fromAmt").addEventListener("input",function(){convert(true);});
+document.getElementById("toAmt").addEventListener("input",function(){convert(false);});
+document.getElementById("swapBtn").addEventListener("click",function(){
+  direction=direction==="CAD_HKD"?"HKD_CAD":"CAD_HKD";
+  document.getElementById("fromLabel").textContent=direction==="CAD_HKD"?"CAD 加幣":"HKD 港幣";
+  document.getElementById("toLabel").textContent=direction==="CAD_HKD"?"HKD 港幣":"CAD 加幣";
+  convert(true);
+});
+document.querySelectorAll(".quick button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.getElementById("fromAmt").value=b.getAttribute("data-amt");
+    convert(true);
+  });
+});
+document.getElementById("refreshBtn").addEventListener("click",loadAll);
+loadAll();
+</script>
+</body>
+</html>
