@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maplelocalto.github.io/sitemap.xml
